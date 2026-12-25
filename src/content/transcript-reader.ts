@@ -1,7 +1,7 @@
 /** Side-panel caption reader: lazy-loaded sections, scroll position and source/translation view. */
 
 import type { Panel, TranscriptView } from "./ui/panel";
-import { renderTranscriptSections } from "./ui/renderer";
+import { buildTranscriptCopyText, renderTranscriptSections } from "./ui/renderer";
 import { isTranscriptInOutputLanguage } from "./transcript";
 import { handleError } from "./error-handler";
 import { formatTime } from "../utils/text";
@@ -162,6 +162,19 @@ export class TranscriptReader {
   setView(view: TranscriptView): void {
     this.view = view;
     this.render(this.host.getPanel());
+  }
+
+  /** Full transcript of the current view, regardless of lazy-loaded sections. */
+  getCopyText(): string {
+    const transcript = this.session.transcript;
+    const chunks = this.session.chunks;
+    if (!transcript || !chunks.length) return "";
+    return buildTranscriptCopyText(transcript, {
+      chunks: [...chunks],
+      view: this.view,
+      translations: this.session.translations,
+      withTimestamps: this.withTimestamps,
+    });
   }
 
   translateCurrent(forceRefresh: boolean): void {

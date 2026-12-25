@@ -71,6 +71,11 @@ export class SummaryController {
     return this.summaryAbort !== null;
   }
 
+  /** Raw Markdown of the summary currently shown (for the copy button). */
+  getCopyText(): string {
+    return this.displayed?.text ?? "";
+  }
+
   /** Stop running requests; the displayed summary stays. */
   abort(): void {
     this.summaryAbort?.abort();

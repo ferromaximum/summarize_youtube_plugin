@@ -141,6 +141,31 @@ function appendCaptionLine(
   parent.appendChild(line);
 }
 
+/** Plain text of the whole transcript (all chunks) for the copy button. */
+export function buildTranscriptCopyText(
+  transcript: Transcript,
+  state: Pick<TranscriptSectionRenderState, "chunks" | "view" | "translations" | "withTimestamps">,
+): string {
+  const lines: string[] = [];
+  const push = (start: number, text: string) => {
+    lines.push(state.withTimestamps ? `[${formatTime(start)}] ${text}` : text);
+  };
+  for (const chunk of state.chunks) {
+    const aligned = state.translations[chunk.id];
+    if (aligned?.length) {
+      for (const segment of aligned) {
+        push(segment.start, state.view === "translation" ? segment.text : segment.sourceText);
+      }
+    } else {
+      for (let index = chunk.targetStart; index <= chunk.targetEnd; index++) {
+        const source = transcript.segments[index];
+        push(source.start, source.text);
+      }
+    }
+  }
+  return lines.join("\n");
+}
+
 export function renderTranscriptSections(
   target: HTMLElement,
   transcript: Transcript,

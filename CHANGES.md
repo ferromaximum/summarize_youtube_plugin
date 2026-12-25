@@ -39,3 +39,9 @@ Tests: "applies the selected customization to summary generation only",
 preset named "Simple": "Объясни суть видео простыми словами в 4–6 предложениях. Каждое предложение — 15–25 слов, весь ответ — 100–150 слов. Передай главную тему, ключевые мысли и вывод, без заголовков, списков, таймстемпов и лишних подробностей."
 It appears in the Custom instruction dropdown alongside user profiles and is
 resolved by `getCustomPromptProfile()` without being stored in sync storage.
+
+## Copy whole transcript or summary
+
+The copy button now copies the complete transcript in the active view (source or
+translation, respecting the Timestamps toggle) instead of only the lazy-loaded
+sections in the DOM. In the summary tab it copies the full Markdown summary.

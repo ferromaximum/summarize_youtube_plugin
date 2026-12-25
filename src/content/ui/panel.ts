@@ -50,6 +50,8 @@ export interface PanelCallbacks {
   onAskSubmit?: (question: string) => void;
   /** Start a new conversation about the same video. */
   onAskNewChat?: () => void;
+  /** Full text for the copy button; omitted modes fall back to rendered content. */
+  getCopyText?: (mode: PanelMode) => string | undefined;
   onClose: () => void;
   /** 点击总结中的时间戳时触发，参数为跳转秒数。 */
   onSeek?: (seconds: number) => void;
@@ -915,7 +917,7 @@ export class Panel {
   // ---- Copy ----
 
   private async copyContent(): Promise<void> {
-    const text = this.contentEl.textContent ?? "";
+    const text = this.callbacks.getCopyText?.(this.mode) ?? this.contentEl.textContent ?? "";
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);

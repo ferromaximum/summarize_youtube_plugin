@@ -12,7 +12,7 @@
 
 import { normalizeCaptionLanguage } from "../utils/caption-language";
 import { downloadCaptionDiagnostics } from "../service/caption-diagnostics";
-import { Panel, type TranscriptView } from "./ui/panel";
+import { Panel, type PanelMode, type TranscriptView } from "./ui/panel";
 import { PlayerOnboarding } from "./ui/player-onboarding";
 import type { Transcript } from "./transcript";
 import { isTranscriptInOutputLanguage } from "./transcript";
@@ -362,6 +362,11 @@ export async function initContentScript(
     onTranslateCurrent: (forceRefresh: boolean) => reader.translateCurrent(forceRefresh),
     onTranslateAll: (forceRefresh: boolean) => reader.translateAll(forceRefresh),
     onClearTranslationCache: () => session.resetVideoCache(),
+    getCopyText: (mode: PanelMode) => {
+      if (mode === "transcript") return reader.getCopyText();
+      if (mode === "summary") return summary.getCopyText();
+      return undefined;
+    },
     onExportCaptionDiagnostics: () => {
       const videoId = extractor.getVideoId();
       if (videoId) void downloadCaptionDiagnostics(videoId).catch((error) => console.debug("[vas] Caption diagnostic export failed", error));
