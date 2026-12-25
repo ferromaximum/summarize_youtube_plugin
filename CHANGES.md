@@ -45,3 +45,9 @@ resolved by `getCustomPromptProfile()` without being stored in sync storage.
 The copy button now copies the complete transcript in the active view (source or
 translation, respecting the Timestamps toggle) instead of only the lazy-loaded
 sections in the DOM. In the summary tab it copies the full Markdown summary.
+
+## Bilingual subtitles off by default
+
+`bilingualSubtitlesDefaultEnabled` now defaults to `false`: caption translation
+is not started (and no tokens are spent) until the user enables it in Subtitles
+settings or with the player button. An explicitly saved choice is preserved.

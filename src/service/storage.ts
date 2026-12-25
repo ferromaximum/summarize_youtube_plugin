@@ -64,7 +64,7 @@ const DEFAULTS: Omit<Settings, "outputLanguage" | "uiLanguage"> = {
   model: "deepseek-flash",
   learningModeEnabled: false,
   translationOnlyEnabled: false,
-  bilingualSubtitlesDefaultEnabled: true,
+  bilingualSubtitlesDefaultEnabled: false,
   subtitleStyle: DEFAULT_SUBTITLE_STYLE,
   activeCustomPromptId: null,
   translationChunkPreset: DEFAULT_TRANSLATION_CHUNK_PRESET,

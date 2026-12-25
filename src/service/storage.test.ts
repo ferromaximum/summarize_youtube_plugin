@@ -155,12 +155,12 @@ describe("settings and API key storage", () => {
     expect(syncStore.translationOnlyEnabled).toBe(true);
   });
 
-  it("defaults and persists the bilingual subtitles default", async () => {
+  it("keeps bilingual subtitles off by default and persists the opt-in", async () => {
     const { getSettings, setSettings } = await import("./storage");
-    expect((await getSettings()).bilingualSubtitlesDefaultEnabled).toBe(true);
-    await setSettings({ bilingualSubtitlesDefaultEnabled: false });
     expect((await getSettings()).bilingualSubtitlesDefaultEnabled).toBe(false);
-    expect(syncStore.bilingualSubtitlesDefaultEnabled).toBe(false);
+    await setSettings({ bilingualSubtitlesDefaultEnabled: true });
+    expect((await getSettings()).bilingualSubtitlesDefaultEnabled).toBe(true);
+    expect(syncStore.bilingualSubtitlesDefaultEnabled).toBe(true);
   });
 
   it("provides classic subtitle styling without writing defaults for existing users", async () => {
