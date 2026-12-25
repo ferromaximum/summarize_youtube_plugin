@@ -1,6 +1,6 @@
 # YouTube AI Summary & Translation
 
-> [简体中文](README.md) | English
+> [Русский](README.md) | English | [简体中文](README.zh-CN.md)
 
 A Chrome extension for YouTube. Use your own AI API key to summarize videos, read and translate captions, and display synchronized bilingual subtitles in the player.
 
