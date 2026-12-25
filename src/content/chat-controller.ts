@@ -107,7 +107,6 @@ export class ChatController {
     }
     const videoId = this.host.extractor.getVideoId();
     const outputLanguage = this.host.getOutputLanguage();
-    const customInstruction = this.host.getCustomInstruction();
     const history = this.turns
       .filter((turn) => turn.state === "done")
       .map(({ question: previous, answer }) => ({ question: previous, answer }));
@@ -131,7 +130,7 @@ export class ChatController {
       // Read after the caption load: the bridge reports the player's own title.
       const videoTitle = this.host.extractor.getKnownVideoTitle?.() ?? "";
       const context = await this.prepareContext(
-        transcript, outputLanguage, customInstruction, videoTitle, controller.signal,
+        transcript, outputLanguage, videoTitle, controller.signal,
       );
       assertCurrent();
       turn.state = "streaming";
@@ -142,7 +141,6 @@ export class ChatController {
         history,
         question,
         outputLanguage,
-        customInstruction,
         signal: controller.signal,
       })) {
         assertCurrent();
@@ -174,13 +172,12 @@ export class ChatController {
   private async prepareContext(
     transcript: Transcript,
     outputLanguage: OutputLanguage,
-    customInstruction: string,
     videoTitle: string,
     signal: AbortSignal,
   ): Promise<QuestionContext> {
     if (this.context?.transcript !== transcript || this.context.outputLanguage !== outputLanguage) {
       const value = prepareQuestionContext(
-        transcriptToText(transcript), outputLanguage, signal, customInstruction, videoTitle,
+        transcriptToText(transcript), outputLanguage, signal, videoTitle,
       );
       const entry = { transcript, outputLanguage, value };
       this.context = entry;

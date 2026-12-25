@@ -1,278 +1,944 @@
 {
-  "preferredCaptionLanguageLabel": {"message": "優先取得的字幕語言"},
-  "preferredCaptionLanguageHint": {"message": "先符合音軌語言；無法符合時優先使用此語言，仍無符合則取第一條字幕。可選擇建議或輸入代碼，如 en、ja、ar。與摘要和翻譯語言無關。"},
-  "errorYoutubeRateLimited": {"message": "YouTube 暫時限制字幕請求，請等待約 $1 秒後重試。"},
-  "extensionName": { "message": "YouTube AI 總結與翻譯" },
-  "extensionDescription": { "message": "使用多家 AI 模型總結 YouTube 影片、翻譯字幕並顯示雙語字幕" },
-  "popupSubtitle": { "message": "一鍵總結影片、翻譯字幕" },
-  "settingsTabsAria": { "message": "設定分類" },
-  "generalTab": { "message": "一般" },
-  "subtitlesTab": { "message": "字幕" },
-  "aiControlsTab": { "message": "AI 控制" },
-  "aiModelsTab": { "message": "AI 模型" },
-  "aiControlsTitle": { "message": "AI 控制" },
-  "aiControlsHint": { "message": "使用自訂提示詞統一領域術語，並調整字幕翻譯的上下文長度。" },
-  "customPromptLabel": { "message": "自訂提示詞" },
-  "customPromptHint": { "message": "每次只啟用一條，並套用於新產生的字幕翻譯、總結和總結翻譯。" },
-  "customPromptNone": { "message": "不使用自訂提示詞" },
-  "newPrompt": { "message": "新增" },
-  "editPrompt": { "message": "編輯" },
-  "deletePrompt": { "message": "刪除" },
-  "promptNameLabel": { "message": "預設名稱" },
-  "promptNamePlaceholder": { "message": "例如：遊戲官方術語" },
-  "promptInstructionLabel": { "message": "提示詞內容" },
-  "promptInstructionPlaceholder": { "message": "例如：角色和裝備名稱採用官方繁體中文譯名。" },
-  "cancel": { "message": "取消" },
-  "savePrompt": { "message": "儲存提示詞" },
-  "promptSaved": { "message": "提示詞已儲存並啟用" },
-  "promptDeleted": { "message": "提示詞已刪除" },
-  "deletePromptConfirm": { "message": "確定要刪除提示詞「$NAME$」嗎？", "placeholders": { "name": { "content": "$1" } } },
-  "promptNameRequired": { "message": "請輸入預設名稱。" },
-  "promptNameTooLong": { "message": "預設名稱不能超過 30 個字元。" },
-  "promptNameDuplicate": { "message": "已有同名提示詞。" },
-  "promptInstructionRequired": { "message": "請輸入提示詞內容。" },
-  "promptInstructionTooLong": { "message": "提示詞不能超過 500 個字元。" },
-  "promptProfileLimit": { "message": "最多可儲存 10 條提示詞。" },
-  "translationChunkLabel": { "message": "字幕翻譯 Chunk" },
-  "translationChunkFast": { "message": "快速 · 30 秒 / 2000 字元" },
-  "translationChunkBalanced": { "message": "平衡 · 60 秒 / 4000 字元" },
-  "translationChunkContext": { "message": "長上下文 · 120 秒 / 8000 字元" },
-  "translationChunkFastHint": { "message": "更快顯示首批譯文，但上下文較短、請求次數較多。" },
-  "translationChunkBalancedHint": { "message": "兼顧回應速度、上下文和請求次數，建議日常使用。" },
-  "translationChunkContextHint": { "message": "提供更多領域上下文並減少請求次數，但單批回應較慢。" },
-  "customPromptCacheTitle": { "message": "已有結果不會自動更新" },
-  "customPromptCacheHint": { "message": "切換提示詞或 Chunk 後，請使用「重新翻譯本段／全文」或「再次總結」產生新結果。" },
-  "promptSyncHint": { "message": "提示詞會透過 Chrome 同步；只有點擊儲存後才會寫入。" },
-  "generalSettingsTitle": { "message": "一般設定" },
-  "generalSettingsHint": { "message": "選擇設定彈出視窗的介面語言，以及總結和字幕翻譯使用的目標語言。" },
-  "subtitleSettingsTitle": { "message": "播放器字幕" },
-  "subtitleSettingsHint": { "message": "控制播放器中原文與譯文字幕的顯示方式。" },
-  "subtitlePreviewAria": { "message": "雙語字幕樣式預覽" },
-  "subtitlePreviewLabel": { "message": "即時預覽" },
-  "subtitlePreviewSource": { "message": "Every idea starts with a question." },
-  "subtitlePreviewTranslation": { "message": "每個想法都始於一個問題。" },
-  "sourceSubtitleStyle": { "message": "原文樣式" },
-  "translationSubtitleStyle": { "message": "譯文樣式" },
-  "fontSizeLabel": { "message": "字級" },
-  "textColorLabel": { "message": "文字顏色" },
-  "subtitlePositionTitle": { "message": "字幕位置" },
-  "subtitlePositionPresetLabel": { "message": "預設位置" },
-  "subtitlePositionBottom": { "message": "底部置中" },
-  "subtitlePositionRaised": { "message": "底部偏上" },
-  "subtitlePositionCenter": { "message": "正中央" },
-  "subtitlePositionTop": { "message": "頂部置中" },
-  "subtitlePositionCustom": { "message": "自訂" },
-  "subtitlePositionHorizontal": { "message": "水平位置（左 → 右）" },
-  "subtitlePositionVertical": { "message": "垂直位置（上 → 下）" },
-  "subtitleBackgroundStyle": { "message": "背景框" },
-  "backgroundOpacityLabel": { "message": "背景透明度" },
-  "subtitleMaxWidthLabel": { "message": "字幕框最大寬度" },
-  "aiSettingsTitle": { "message": "AI 模型" },
-  "aiSettingsHint": { "message": "選擇模型並儲存對應服務商的 API Key。" },
-  "setupRequiredBadge": { "message": "待設定" },
-  "setupGuideTitle": { "message": "完成 3 個步驟即可開始使用" },
-  "setupStepChoose": { "message": "選擇 AI 服務商和模型" },
-  "setupStepGetKey": { "message": "前往服務商控制台建立 API Key" },
-  "setupStepPaste": { "message": "貼上 Key 並儲存" },
-  "setupCompleteTitle": { "message": "設定完成" },
-  "setupCompleteHint": { "message": "現在可以開啟有字幕的 YouTube 影片進行總結或翻譯。" },
-  "aiTabNeedsSetup": { "message": "AI 模型，待設定 API Key" },
-  "apiKeyStateMissing": { "message": "未設定" },
-  "apiKeyStateSaved": { "message": "已儲存於此裝置" },
-  "apiKeyStateModified": { "message": "有未儲存的變更" },
-  "openProviderApiKeyPage": { "message": "前往 $PROVIDER$ 取得 API Key ↗", "placeholders": { "provider": { "content": "$1" } } },
-  "apiKeyStorageHint": { "message": "Key 僅儲存於此裝置，不會透過 Chrome 同步。" },
-  "apiUsageBillingHint": { "message": "只需設定一家服務商；API 用量及費用由對應服務商收取。" },
-  "apiKeyRequiredInline": { "message": "請先貼上 API Key。" },
-  "saveApiKey": { "message": "儲存 API Key" },
-  "updateApiKey": { "message": "更新 API Key" },
-  "apiKeySaved": { "message": "API Key 已儲存" },
-  "autoSaveHint": { "message": "變更後自動儲存" },
-  "providerLabel": { "message": "AI 供應商" },
-  "modelLabel": { "message": "模型" },
-  "uiLanguageLabel": { "message": "介面語言" },
-  "uiLanguageHint": { "message": "用於整個擴充功能介面；不會影響摘要或字幕翻譯語言" },
-  "outputLanguageLabel": { "message": "總結與翻譯語言" },
-  "outputLanguageHint": { "message": "同時用於 AI 總結和字幕譯文" },
-  "learningModeLabel": { "message": "學習模式" },
-  "learningModeHint": { "message": "僅在滑鼠懸停字幕時顯示譯文；開啟「僅顯示譯文」時無法使用" },
-  "translationOnlyLabel": { "message": "僅顯示譯文" },
-  "translationOnlyHint": { "message": "隱藏原文並持續顯示譯文" },
-  "bilingualDefaultLabel": { "message": "預設開啟播放器字幕" },
-  "bilingualDefaultHint": { "message": "仍可在播放器中暫時開啟或關閉" },
-  "paramSizeLabel": { "message": "參數等級" },
-  "contextWindowLabel": { "message": "上下文視窗" },
-  "descriptionLabel": { "message": "簡介" },
-  "showKey": { "message": "顯示" },
-  "hideKey": { "message": "隱藏" },
-  "toggleKeyTitle": { "message": "顯示／隱藏" },
-  "getApiKey": { "message": "取得 API Key" },
-  "saveSettings": { "message": "儲存設定" },
-  "saveAiSettings": { "message": "儲存 AI 設定" },
-  "aiSettingsSaved": { "message": "AI 設定已儲存" },
-  "settingsSaved": { "message": "設定已儲存" },
-  "saveFailed": { "message": "儲存失敗" },
-  "dataDisclosure": { "message": "執行總結或翻譯時，影片字幕和 API Key 會直接傳送給你選擇的 AI 服務商；開發者不會收到這些資料。" },
-  "privacyPolicy": { "message": "隱私權政策" },
-  "clearAllApiKeys": { "message": "刪除此裝置的全部 API Key" },
-  "clearAllApiKeysConfirm": { "message": "確定要刪除此裝置儲存的全部 API Key 嗎？" },
-  "allApiKeysCleared": { "message": "全部 API Key 已刪除" },
-  "clearApiKeysFailed": { "message": "刪除 API Key 失敗" },
-  "popupFooter": { "message": "開啟 YouTube 影片，在播放器中點擊「AI 總結與翻譯」即可使用" },
-
-  "openAiTools": { "message": "AI 總結與翻譯" },
-  "aiSummary": { "message": "AI 總結" },
-  "resetWidthTitle": { "message": "恢復預設寬度" },
-  "closeTitle": { "message": "關閉" },
-  "rawTranscript": { "message": "字幕原文" },
-  "askVideo": { "message": "追問" },
-  "askPlaceholder": { "message": "針對這部影片提問…（Enter 送出，Shift+Enter 換行）" },
-  "askSend": { "message": "送出" },
-  "askNewChat": { "message": "新對話" },
-  "askEmptyHint": { "message": "可以問影片講了什麼、某個觀點的依據，或某個話題出現在哪裡。回答以字幕為依據，並附上可點擊跳轉的時間點。" },
-  "askCondensedNotice": { "message": "影片較長，回答以壓縮後的字幕筆記為依據，部分細節可能遺漏。" },
-  "askPreparing": { "message": "正在讀取字幕…" },
-  "askStopped": { "message": "已停止。" },
-  "bilingualSubtitles": { "message": "雙語字幕" },
-  "enableBilingualSubtitles": { "message": "開啟雙語字幕" },
-  "disableBilingualSubtitles": { "message": "關閉雙語字幕" },
-  "bilingualTranslating": { "message": "正在翻譯目前字幕…" },
-  "bilingualRetry": { "message": "重試" },
-  "bilingualSetupRequired": { "message": "請先在擴充功能中設定 API Key" },
-  "aiSetupRequiredPanel": { "message": "尚未設定 $PROVIDER$ API Key。字幕原文仍可查看；如需總結或翻譯，請點擊瀏覽器工具列中帶有「!」的擴充功能圖示完成設定。", "placeholders": { "provider": { "content": "$1" } } },
-  "actionSetupRequired": { "message": "需要設定 $PROVIDER$ API Key", "placeholders": { "provider": { "content": "$1" } } },
-  "timestamp": { "message": "時間戳記" },
-  "copy": { "message": "複製" },
-  "captionLanguageAria": { "message": "字幕語言" },
-  "sourceView": { "message": "原文" },
-  "translationView": { "message": "譯文" },
-  "translateSection": { "message": "翻譯本段" },
-  "retranslateSection": { "message": "重新翻譯本段" },
-  "translateAll": { "message": "翻譯全文" },
-  "retranslateAll": { "message": "重新翻譯全文" },
-  "starting": { "message": "正在啟動…" },
-  "aiThinking": { "message": "AI 正在思考…" },
-  "copied": { "message": "已複製到剪貼簿" },
-  "elapsedSeconds": { "message": "已用 $SECONDS$ 秒", "placeholders": { "seconds": { "content": "$1" } } },
-  "summarizeAgain": { "message": "再次總結" },
-  "loadEarlierCaptions": { "message": "向上捲動載入較早字幕" },
-  "loadLaterCaptions": { "message": "向下捲動載入後續字幕" },
-  "sectionRange": { "message": "第 $CURRENT$／$TOTAL$ 段 · $START$–$END$", "placeholders": { "current": { "content": "$1" }, "total": { "content": "$2" }, "start": { "content": "$3" }, "end": { "content": "$4" } } },
-  "sectionNotTranslated": { "message": "本段尚未翻譯，可點擊「翻譯本段」" },
-  "cacheJustNow": { "message": "剛剛" },
-  "cacheMinutesAgo": { "message": "$COUNT$ 分鐘前", "placeholders": { "count": { "content": "$1" } } },
-  "cacheHoursAgo": { "message": "$COUNT$ 小時前", "placeholders": { "count": { "content": "$1" } } },
-  "cacheDaysAgo": { "message": "$COUNT$ 天前", "placeholders": { "count": { "content": "$1" } } },
-  "cacheMonthsAgo": { "message": "$COUNT$ 個月前", "placeholders": { "count": { "content": "$1" } } },
-  "cachedAt": { "message": "快取於 $AGE$", "placeholders": { "age": { "content": "$1" } } },
-  "translationAllAlreadyDone": { "message": "全文翻譯已完成" },
-  "translationSectionAlreadyDone": { "message": "本段已有譯文" },
-  "translatingAllProgress": { "message": "正在翻譯全文 $COMPLETED$／$TOTAL$", "placeholders": { "completed": { "content": "$1" }, "total": { "content": "$2" } } },
-  "translatingSectionProgress": { "message": "正在翻譯第 $CURRENT$／$TOTAL$ 段", "placeholders": { "current": { "content": "$1" }, "total": { "content": "$2" } } },
-  "repairingSectionFormat": { "message": "第 $CURRENT$ 段正在修復輸出格式", "placeholders": { "current": { "content": "$1" } } },
-  "clearTranslationCache": {"message": "清除此影片字幕與翻譯快取"},
-  "clearTranslationCacheTitle": {"message": "清除此影片的字幕原文與已儲存譯文，並重新取得字幕。雙語字幕開啟時將重新翻譯；不清除 AI 摘要。"},
-  "clearingTranslationCache": {"message": "正在清除字幕與翻譯快取…"},
-  "translationCacheCleared": {"message": "字幕與翻譯快取已清除。"},
-  "translationCacheClearFailed": {"message": "字幕與翻譯快取清除失敗，請重試。"},
-  "translationCacheWriteFailed": { "message": "本段翻譯已完成，但無法寫入本機快取" },
-  "translationAllDone": { "message": "全文翻譯完成" },
-  "translationSectionDone": { "message": "本段翻譯完成" },
-  "translationFailed": { "message": "字幕翻譯失敗，請稍後再試" },
-  "translationStopped": { "message": "翻譯已停止：$ERROR$", "placeholders": { "error": { "content": "$1" } } },
-  "fetchingTranscript": { "message": "正在取得字幕…" },
-  "generatingSummary": { "message": "AI 正在產生總結…" },
-  "translateSummaryTo": { "message": "翻譯為$LANGUAGE$", "placeholders": { "language": { "content": "$1" } } },
-  "translatingSummaryTo": { "message": "正在翻譯為$LANGUAGE$…", "placeholders": { "language": { "content": "$1" } } },
-  "summaryTranslationFailed": { "message": "總結翻譯失敗，已保留原總結" },
-  "summaryCacheUnavailable": { "message": "本機快取暫時無法使用，本次結果可能不會儲存" },
-  "unknownTitle": { "message": "未知標題" },
-
-  "errorUnexpected": { "message": "發生錯誤，請稍後再試" },
-  "errorEmptyTranscript": { "message": "找不到有效字幕文字，請確認影片有字幕且語言可辨識" },
-  "errorYoutubeCaptionLoad": { "message": "字幕載入失敗，請重新整理頁面後再試" },
-  "errorYoutubeCaptionUnavailable": { "message": "此影片目前沒有可用字幕，請嘗試按播放器的 CC 按鈕開啟字幕" },
-  "errorCaptionPlayerNotReady": { "message": "播放器尚未就緒，請稍後重試" },
-  "errorCaptionLoadTimeout": { "message": "字幕載入逾時，請重試" },
-  "errorCaptionChangedDuringLoad": { "message": "取得期間字幕設定已變更，已保留你的選擇，請重試" },
-  "errorPageNotReady": { "message": "頁面尚未載入完成，請重新整理後再試" },
-  "errorCaptionService": { "message": "字幕服務暫時無法使用，正在嘗試其他方式…" },
-  "errorNoCaptions": { "message": "此影片未提供字幕" },
-  "errorNoPreferredYoutubeCaptions": { "message": "此影片沒有中文、英文或日文字幕" },
-  "errorNotYoutubeVideo": { "message": "請在 YouTube 影片頁面使用此功能" },
-  "errorContentFiltered": { "message": "內容已被安全篩選器攔截" },
-  "errorApiKeyRequiredForProvider": { "message": "請先在擴充功能彈出視窗中設定 $PROVIDER$ API Key", "placeholders": { "provider": { "content": "$1" } } },
-  "errorApiKeyRequired": { "message": "請先在擴充功能彈出視窗中設定 API Key" },
-  "errorApiRejected": { "message": "API 拒絕了請求（$STATUS$）", "placeholders": { "status": { "content": "$1" } } },
-  "errorApiKeyInvalid": { "message": "API Key 無效或無權存取此模型（$STATUS$），請在擴充功能設定中檢查", "placeholders": { "status": { "content": "$1" } } },
-  "errorApiInsufficientBalance": { "message": "AI 服務商帳戶餘額或配額不足，請至服務商控制台儲值或檢查用量" },
-  "errorApiRateLimited": { "message": "請求過於頻繁，已被 AI 服務商限流，請稍後再試" },
-  "errorApiContextTooLong": { "message": "內容超出目前模型的上下文長度，請改用上下文更大的模型" },
-  "errorApiModelNotFound": { "message": "服務商找不到目前的模型，可能已下架或帳戶無權使用，請在設定中更換模型" },
-  "errorAiUnavailable": { "message": "AI 服務暫時無法使用，請稍後再試" },
-  "errorUnreadableStream": { "message": "無法讀取回應串流" },
-  "errorFirstResponseTimeout": { "message": "AI 首次回應逾時，請稍後再試" },
-  "errorStreamStalled": { "message": "AI 回應串流停滯，請稍後再試" },
-  "errorStreamFailed": { "message": "串流請求失敗" },
-  "errorNetworkRequestFailed": { "message": "網路請求在自動重試後仍然失敗" },
-  "errorTranscriptTooLong": { "message": "字幕對目前模型而言過長，繼續處理會產生過多 API 請求。請選擇上下文視窗更大的模型。" },
-  "errorTranslationEmpty": { "message": "AI 傳回了空白翻譯" },
-  "errorTranslationIncomplete": { "message": "AI 傳回的字幕不完整，或未涵蓋全部原始字幕" },
-  "errorTranslationInvalidLine": { "message": "AI 傳回了無法解析的字幕行" },
-  "errorTranslationInvalidLineFields": { "message": "AI 傳回的字幕行缺少有效欄位" },
-  "errorTranslationTimestampRange": { "message": "AI 傳回的字幕時間戳格式無效或超出目標範圍" },
-  "errorTranslationTimestampOrder": { "message": "AI 傳回的字幕時間戳順序錯誤" },
-  "errorTranslationAfterComplete": { "message": "AI 在完成標記後仍傳回了內容" },
-  "errorTranslationAttemptLimit": { "message": "字幕翻譯重試次數已達上限" },
-  "errorTranslationValidation": { "message": "字幕翻譯格式驗證失敗" },
-
-  "modelDescDeepseekV4Flash": { "message": "快速實惠的 V4.1 Flash，適合日常使用" },
-  "modelDescDeepseekV4": { "message": "推理能力更強，適合複雜內容" },
-  "modelDescGpt61Sol": { "message": "能力與價格均衡，始終啟用推理" },
-  "modelDescGpt6Luna": { "message": "低成本高吞吐，適合摘要和字幕翻譯" },
-  "modelDescGpt6Astra": { "message": "OpenAI 最高能力，適合深度分析，成本較高" },
-  "modelDescClaudeSonnet": { "message": "速度與智慧均衡，適合影片摘要" },
-  "modelDescClaudeOpus": { "message": "深度推理，適合複雜內容和長影片" },
-  "modelDescClaudeHaiku": { "message": "快速實惠的字幕翻譯，長輸入採用階梯價格" },
-  "modelDescClaudeFable": { "message": "高難度分析的進階推理模型，成本較高" },
-  "modelDescGemini38Flash": { "message": "高效 Flash 模型，1M 超長上下文" },
-  "modelDescGemini31Pro": { "message": "Pro 預覽版，適合複雜分析，輸入超過 200K tokens 時價格上調" },
-  "modelDescKimiK3": { "message": "1M 上下文旗艦，始終啟用推理" },
-  "modelDescQwenMax": { "message": "旗艦模型，適合深入理解複雜內容" },
-  "modelDescQwenPlus": { "message": "均衡性價比，1M 超長上下文" },
-  "modelDescQwenFlash": { "message": "快速實惠，適合摘要和字幕翻譯" },
-  "modelDescGlm53": { "message": "旗艦推理模型，1M 超長上下文" },
-  "modelDescGlm53Flash": { "message": "經濟型推理模型，1M 超長上下文" },
-  "modelDescGlm53FlashX": { "message": "高速推理模型，1M 超長上下文" },
-  "modelDescGrok4": { "message": "多語言推理模型，500K 上下文" },
-  "onboardingLabel": {"message": "首次使用導覽"},
-  "onboardingStep": {"message": "第 $CURRENT$ / $TOTAL$ 步", "placeholders": {"current": {"content": "$1"}, "total": {"content": "$2"}}},
-  "onboardingSummaryTitle": {"message": "總結和字幕面板在這裡"},
-  "onboardingSummaryBody": {"message": "點擊播放器右上角反白的按鈕，開啟工具面板。「AI 總結」幫你整理重點；「原始字幕」可以閱讀字幕，點擊時間戳跳轉影片。"},
-  "onboardingSubtitleTitle": {"message": "雙語字幕，從這裡開關"},
-  "onboardingSubtitleBody": {"message": "YouTube 的 CC 按鈕旁，反白的翻譯按鈕用於開關目前影片的雙語字幕。儲存 API Key 後，就能在播放器裡同時看原文和譯文。語言和字幕樣式可在擴充功能設定裡調整。"},
-  "onboardingKeyTitle": {"message": "API Key 是什麼？"},
-  "apiKeyExplanation": {"message": "API Key 是 AI 服務商給你的專用存取金鑰，讓這個擴充功能能呼叫 AI 來總結和翻譯影片。"},
-  "apiKeyMembershipHint": {"message": "它不是登入密碼，也不是 ChatGPT 等聊天產品的會員。API 通常單獨計費，請在服務商後台查看餘額和用量。"},
-  "onboardingKeyReady": {"message": "你已經儲存了 API Key，現在可以使用 AI 總結和字幕翻譯了。"},
-  "onboardingOpenPanel": {"message": "開啟面板看看"},
-  "onboardingNext": {"message": "下一步"},
-  "onboardingBack": {"message": "上一步"},
-  "onboardingSkip": {"message": "跳過導覽"},
-  "onboardingLater": {"message": "稍後設定"},
-  "onboardingSetup": {"message": "設定 API Key"},
-  "onboardingDone": {"message": "知道了，開始使用"},
-  "onboardingSetupFallback": {"message": "請點擊瀏覽器工具列的擴充功能圖示，在「AI 模型」裡儲存 API Key。"},
-  "onboardingReplay": {"message": "重新查看使用導覽"},
-  "onboardingReplayHint": {"message": "請先開啟一個 YouTube 影片，再點擊這裡查看導覽。"},
-  "onboardingOpenYouTube": {"message": "開啟 YouTube ↗"},
-  "testBuild": {"message": "測試版"},
-  "errorTranslationValidationReason": {"message": "字幕翻譯校驗失敗：$1。請重試本段。"},
-  "captionValidationFormat": {"message": "模型回傳的資料結構不符要求"},
-  "captionValidationSource": {"message": "模型修改或遺漏了原文"},
-  "captionValidationTiming": {"message": "斷句位置缺少可靠時間資訊"},
-  "captionValidationLength": {"message": "字幕仍然過長"},
-  "captionValidationUploaded": {"message": "模型改變了上傳字幕的分段"},
-  "exportCaptionDiagnostics": { "message": "匯出字幕診斷" },
-  "captionDiagnosticsTitle": { "message": "本機測試診斷：包含原始字幕與模型回應，不含 API 金鑰。" }
+  "preferredCaptionLanguageLabel": {
+    "message": "優先取得的字幕語言"
+  },
+  "preferredCaptionLanguageHint": {
+    "message": "先符合音軌語言；無法符合時優先使用此語言，仍無符合則取第一條字幕。可選擇建議或輸入代碼，如 en、ja、ar。與摘要和翻譯語言無關。"
+  },
+  "errorYoutubeRateLimited": {
+    "message": "YouTube 暫時限制字幕請求，請等待約 $1 秒後重試。"
+  },
+  "extensionName": {
+    "message": "YouTube AI Summary (Custom Prompt)"
+  },
+  "extensionDescription": {
+    "message": "使用多家 AI 模型總結 YouTube 影片、翻譯字幕並顯示雙語字幕"
+  },
+  "popupSubtitle": {
+    "message": "一鍵總結影片、翻譯字幕"
+  },
+  "settingsTabsAria": {
+    "message": "設定分類"
+  },
+  "generalTab": {
+    "message": "一般"
+  },
+  "subtitlesTab": {
+    "message": "字幕"
+  },
+  "aiControlsTab": {
+    "message": "AI 控制"
+  },
+  "aiModelsTab": {
+    "message": "AI 模型"
+  },
+  "aiControlsTitle": {
+    "message": "AI 控制"
+  },
+  "aiControlsHint": {
+    "message": "使用自訂提示詞統一領域術語，並調整字幕翻譯的上下文長度。"
+  },
+  "customPromptLabel": {
+    "message": "自訂提示詞"
+  },
+  "customPromptHint": {
+    "message": "每次只啟用一條，並套用於新產生的字幕翻譯、總結和總結翻譯。"
+  },
+  "customPromptNone": {
+    "message": "不使用自訂提示詞"
+  },
+  "newPrompt": {
+    "message": "新增"
+  },
+  "editPrompt": {
+    "message": "編輯"
+  },
+  "deletePrompt": {
+    "message": "刪除"
+  },
+  "promptNameLabel": {
+    "message": "預設名稱"
+  },
+  "promptNamePlaceholder": {
+    "message": "例如：遊戲官方術語"
+  },
+  "promptInstructionLabel": {
+    "message": "提示詞內容"
+  },
+  "promptInstructionPlaceholder": {
+    "message": "例如：角色和裝備名稱採用官方繁體中文譯名。"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "savePrompt": {
+    "message": "儲存提示詞"
+  },
+  "promptSaved": {
+    "message": "提示詞已儲存並啟用"
+  },
+  "promptDeleted": {
+    "message": "提示詞已刪除"
+  },
+  "deletePromptConfirm": {
+    "message": "確定要刪除提示詞「$NAME$」嗎？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "promptNameRequired": {
+    "message": "請輸入預設名稱。"
+  },
+  "promptNameTooLong": {
+    "message": "預設名稱不能超過 30 個字元。"
+  },
+  "promptNameDuplicate": {
+    "message": "已有同名提示詞。"
+  },
+  "promptInstructionRequired": {
+    "message": "請輸入提示詞內容。"
+  },
+  "promptInstructionTooLong": {
+    "message": "提示詞不能超過 500 個字元。"
+  },
+  "promptProfileLimit": {
+    "message": "最多可儲存 10 條提示詞。"
+  },
+  "translationChunkLabel": {
+    "message": "字幕翻譯 Chunk"
+  },
+  "translationChunkFast": {
+    "message": "快速 · 30 秒 / 2000 字元"
+  },
+  "translationChunkBalanced": {
+    "message": "平衡 · 60 秒 / 4000 字元"
+  },
+  "translationChunkContext": {
+    "message": "長上下文 · 120 秒 / 8000 字元"
+  },
+  "translationChunkFastHint": {
+    "message": "更快顯示首批譯文，但上下文較短、請求次數較多。"
+  },
+  "translationChunkBalancedHint": {
+    "message": "兼顧回應速度、上下文和請求次數，建議日常使用。"
+  },
+  "translationChunkContextHint": {
+    "message": "提供更多領域上下文並減少請求次數，但單批回應較慢。"
+  },
+  "customPromptCacheTitle": {
+    "message": "已有結果不會自動更新"
+  },
+  "customPromptCacheHint": {
+    "message": "切換提示詞或 Chunk 後，請使用「重新翻譯本段／全文」或「再次總結」產生新結果。"
+  },
+  "promptSyncHint": {
+    "message": "提示詞會透過 Chrome 同步；只有點擊儲存後才會寫入。"
+  },
+  "generalSettingsTitle": {
+    "message": "一般設定"
+  },
+  "generalSettingsHint": {
+    "message": "選擇設定彈出視窗的介面語言，以及總結和字幕翻譯使用的目標語言。"
+  },
+  "subtitleSettingsTitle": {
+    "message": "播放器字幕"
+  },
+  "subtitleSettingsHint": {
+    "message": "控制播放器中原文與譯文字幕的顯示方式。"
+  },
+  "subtitlePreviewAria": {
+    "message": "雙語字幕樣式預覽"
+  },
+  "subtitlePreviewLabel": {
+    "message": "即時預覽"
+  },
+  "subtitlePreviewSource": {
+    "message": "Every idea starts with a question."
+  },
+  "subtitlePreviewTranslation": {
+    "message": "每個想法都始於一個問題。"
+  },
+  "sourceSubtitleStyle": {
+    "message": "原文樣式"
+  },
+  "translationSubtitleStyle": {
+    "message": "譯文樣式"
+  },
+  "fontSizeLabel": {
+    "message": "字級"
+  },
+  "textColorLabel": {
+    "message": "文字顏色"
+  },
+  "subtitlePositionTitle": {
+    "message": "字幕位置"
+  },
+  "subtitlePositionPresetLabel": {
+    "message": "預設位置"
+  },
+  "subtitlePositionBottom": {
+    "message": "底部置中"
+  },
+  "subtitlePositionRaised": {
+    "message": "底部偏上"
+  },
+  "subtitlePositionCenter": {
+    "message": "正中央"
+  },
+  "subtitlePositionTop": {
+    "message": "頂部置中"
+  },
+  "subtitlePositionCustom": {
+    "message": "自訂"
+  },
+  "subtitlePositionHorizontal": {
+    "message": "水平位置（左 → 右）"
+  },
+  "subtitlePositionVertical": {
+    "message": "垂直位置（上 → 下）"
+  },
+  "subtitleBackgroundStyle": {
+    "message": "背景框"
+  },
+  "backgroundOpacityLabel": {
+    "message": "背景透明度"
+  },
+  "subtitleMaxWidthLabel": {
+    "message": "字幕框最大寬度"
+  },
+  "aiSettingsTitle": {
+    "message": "AI 模型"
+  },
+  "aiSettingsHint": {
+    "message": "選擇模型並儲存對應服務商的 API Key。"
+  },
+  "setupRequiredBadge": {
+    "message": "待設定"
+  },
+  "setupGuideTitle": {
+    "message": "完成 3 個步驟即可開始使用"
+  },
+  "setupStepChoose": {
+    "message": "選擇 AI 服務商和模型"
+  },
+  "setupStepGetKey": {
+    "message": "前往服務商控制台建立 API Key"
+  },
+  "setupStepPaste": {
+    "message": "貼上 Key 並儲存"
+  },
+  "setupCompleteTitle": {
+    "message": "設定完成"
+  },
+  "setupCompleteHint": {
+    "message": "現在可以開啟有字幕的 YouTube 影片進行總結或翻譯。"
+  },
+  "aiTabNeedsSetup": {
+    "message": "AI 模型，待設定 API Key"
+  },
+  "apiKeyStateMissing": {
+    "message": "未設定"
+  },
+  "apiKeyStateSaved": {
+    "message": "已儲存於此裝置"
+  },
+  "apiKeyStateModified": {
+    "message": "有未儲存的變更"
+  },
+  "openProviderApiKeyPage": {
+    "message": "前往 $PROVIDER$ 取得 API Key ↗",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiKeyStorageHint": {
+    "message": "Key 僅儲存於此裝置，不會透過 Chrome 同步。"
+  },
+  "apiUsageBillingHint": {
+    "message": "只需設定一家服務商；API 用量及費用由對應服務商收取。"
+  },
+  "apiKeyRequiredInline": {
+    "message": "請先貼上 API Key。"
+  },
+  "saveApiKey": {
+    "message": "儲存 API Key"
+  },
+  "updateApiKey": {
+    "message": "更新 API Key"
+  },
+  "apiKeySaved": {
+    "message": "API Key 已儲存"
+  },
+  "autoSaveHint": {
+    "message": "變更後自動儲存"
+  },
+  "providerLabel": {
+    "message": "AI 供應商"
+  },
+  "modelLabel": {
+    "message": "模型"
+  },
+  "uiLanguageLabel": {
+    "message": "介面語言"
+  },
+  "uiLanguageHint": {
+    "message": "用於整個擴充功能介面；不會影響摘要或字幕翻譯語言"
+  },
+  "outputLanguageLabel": {
+    "message": "總結與翻譯語言"
+  },
+  "outputLanguageHint": {
+    "message": "同時用於 AI 總結和字幕譯文"
+  },
+  "learningModeLabel": {
+    "message": "學習模式"
+  },
+  "learningModeHint": {
+    "message": "僅在滑鼠懸停字幕時顯示譯文；開啟「僅顯示譯文」時無法使用"
+  },
+  "translationOnlyLabel": {
+    "message": "僅顯示譯文"
+  },
+  "translationOnlyHint": {
+    "message": "隱藏原文並持續顯示譯文"
+  },
+  "bilingualDefaultLabel": {
+    "message": "預設開啟播放器字幕"
+  },
+  "bilingualDefaultHint": {
+    "message": "仍可在播放器中暫時開啟或關閉"
+  },
+  "paramSizeLabel": {
+    "message": "參數等級"
+  },
+  "contextWindowLabel": {
+    "message": "上下文視窗"
+  },
+  "descriptionLabel": {
+    "message": "簡介"
+  },
+  "showKey": {
+    "message": "顯示"
+  },
+  "hideKey": {
+    "message": "隱藏"
+  },
+  "toggleKeyTitle": {
+    "message": "顯示／隱藏"
+  },
+  "getApiKey": {
+    "message": "取得 API Key"
+  },
+  "saveSettings": {
+    "message": "儲存設定"
+  },
+  "saveAiSettings": {
+    "message": "儲存 AI 設定"
+  },
+  "aiSettingsSaved": {
+    "message": "AI 設定已儲存"
+  },
+  "settingsSaved": {
+    "message": "設定已儲存"
+  },
+  "saveFailed": {
+    "message": "儲存失敗"
+  },
+  "dataDisclosure": {
+    "message": "執行總結或翻譯時，影片字幕和 API Key 會直接傳送給你選擇的 AI 服務商；開發者不會收到這些資料。"
+  },
+  "privacyPolicy": {
+    "message": "隱私權政策"
+  },
+  "clearAllApiKeys": {
+    "message": "刪除此裝置的全部 API Key"
+  },
+  "clearAllApiKeysConfirm": {
+    "message": "確定要刪除此裝置儲存的全部 API Key 嗎？"
+  },
+  "allApiKeysCleared": {
+    "message": "全部 API Key 已刪除"
+  },
+  "clearApiKeysFailed": {
+    "message": "刪除 API Key 失敗"
+  },
+  "popupFooter": {
+    "message": "開啟 YouTube 影片，在播放器中點擊「AI 總結與翻譯」即可使用"
+  },
+  "openAiTools": {
+    "message": "AI 總結與翻譯"
+  },
+  "aiSummary": {
+    "message": "AI 總結"
+  },
+  "resetWidthTitle": {
+    "message": "恢復預設寬度"
+  },
+  "closeTitle": {
+    "message": "關閉"
+  },
+  "rawTranscript": {
+    "message": "字幕原文"
+  },
+  "askVideo": {
+    "message": "追問"
+  },
+  "askPlaceholder": {
+    "message": "針對這部影片提問…（Enter 送出，Shift+Enter 換行）"
+  },
+  "askSend": {
+    "message": "送出"
+  },
+  "askNewChat": {
+    "message": "新對話"
+  },
+  "askEmptyHint": {
+    "message": "可以問影片講了什麼、某個觀點的依據，或某個話題出現在哪裡。回答以字幕為依據，並附上可點擊跳轉的時間點。"
+  },
+  "askCondensedNotice": {
+    "message": "影片較長，回答以壓縮後的字幕筆記為依據，部分細節可能遺漏。"
+  },
+  "askPreparing": {
+    "message": "正在讀取字幕…"
+  },
+  "askStopped": {
+    "message": "已停止。"
+  },
+  "bilingualSubtitles": {
+    "message": "雙語字幕"
+  },
+  "enableBilingualSubtitles": {
+    "message": "開啟雙語字幕"
+  },
+  "disableBilingualSubtitles": {
+    "message": "關閉雙語字幕"
+  },
+  "bilingualTranslating": {
+    "message": "正在翻譯目前字幕…"
+  },
+  "bilingualRetry": {
+    "message": "重試"
+  },
+  "bilingualSetupRequired": {
+    "message": "請先在擴充功能中設定 API Key"
+  },
+  "aiSetupRequiredPanel": {
+    "message": "尚未設定 $PROVIDER$ API Key。字幕原文仍可查看；如需總結或翻譯，請點擊瀏覽器工具列中帶有「!」的擴充功能圖示完成設定。",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "actionSetupRequired": {
+    "message": "需要設定 $PROVIDER$ API Key",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "timestamp": {
+    "message": "時間戳記"
+  },
+  "copy": {
+    "message": "複製"
+  },
+  "captionLanguageAria": {
+    "message": "字幕語言"
+  },
+  "sourceView": {
+    "message": "原文"
+  },
+  "translationView": {
+    "message": "譯文"
+  },
+  "translateSection": {
+    "message": "翻譯本段"
+  },
+  "retranslateSection": {
+    "message": "重新翻譯本段"
+  },
+  "translateAll": {
+    "message": "翻譯全文"
+  },
+  "retranslateAll": {
+    "message": "重新翻譯全文"
+  },
+  "starting": {
+    "message": "正在啟動…"
+  },
+  "aiThinking": {
+    "message": "AI 正在思考…"
+  },
+  "copied": {
+    "message": "已複製到剪貼簿"
+  },
+  "elapsedSeconds": {
+    "message": "已用 $SECONDS$ 秒",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "summarizeAgain": {
+    "message": "再次總結"
+  },
+  "loadEarlierCaptions": {
+    "message": "向上捲動載入較早字幕"
+  },
+  "loadLaterCaptions": {
+    "message": "向下捲動載入後續字幕"
+  },
+  "sectionRange": {
+    "message": "第 $CURRENT$／$TOTAL$ 段 · $START$–$END$",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "start": {
+        "content": "$3"
+      },
+      "end": {
+        "content": "$4"
+      }
+    }
+  },
+  "sectionNotTranslated": {
+    "message": "本段尚未翻譯，可點擊「翻譯本段」"
+  },
+  "cacheJustNow": {
+    "message": "剛剛"
+  },
+  "cacheMinutesAgo": {
+    "message": "$COUNT$ 分鐘前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheHoursAgo": {
+    "message": "$COUNT$ 小時前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheDaysAgo": {
+    "message": "$COUNT$ 天前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheMonthsAgo": {
+    "message": "$COUNT$ 個月前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cachedAt": {
+    "message": "快取於 $AGE$",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "translationAllAlreadyDone": {
+    "message": "全文翻譯已完成"
+  },
+  "translationSectionAlreadyDone": {
+    "message": "本段已有譯文"
+  },
+  "translatingAllProgress": {
+    "message": "正在翻譯全文 $COMPLETED$／$TOTAL$",
+    "placeholders": {
+      "completed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "translatingSectionProgress": {
+    "message": "正在翻譯第 $CURRENT$／$TOTAL$ 段",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "repairingSectionFormat": {
+    "message": "第 $CURRENT$ 段正在修復輸出格式",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      }
+    }
+  },
+  "clearTranslationCache": {
+    "message": "清除此影片字幕與翻譯快取"
+  },
+  "clearTranslationCacheTitle": {
+    "message": "清除此影片的字幕原文與已儲存譯文，並重新取得字幕。雙語字幕開啟時將重新翻譯；不清除 AI 摘要。"
+  },
+  "clearingTranslationCache": {
+    "message": "正在清除字幕與翻譯快取…"
+  },
+  "translationCacheCleared": {
+    "message": "字幕與翻譯快取已清除。"
+  },
+  "translationCacheClearFailed": {
+    "message": "字幕與翻譯快取清除失敗，請重試。"
+  },
+  "translationCacheWriteFailed": {
+    "message": "本段翻譯已完成，但無法寫入本機快取"
+  },
+  "translationAllDone": {
+    "message": "全文翻譯完成"
+  },
+  "translationSectionDone": {
+    "message": "本段翻譯完成"
+  },
+  "translationFailed": {
+    "message": "字幕翻譯失敗，請稍後再試"
+  },
+  "translationStopped": {
+    "message": "翻譯已停止：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "fetchingTranscript": {
+    "message": "正在取得字幕…"
+  },
+  "generatingSummary": {
+    "message": "AI 正在產生總結…"
+  },
+  "translateSummaryTo": {
+    "message": "翻譯為$LANGUAGE$",
+    "placeholders": {
+      "language": {
+        "content": "$1"
+      }
+    }
+  },
+  "translatingSummaryTo": {
+    "message": "正在翻譯為$LANGUAGE$…",
+    "placeholders": {
+      "language": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryTranslationFailed": {
+    "message": "總結翻譯失敗，已保留原總結"
+  },
+  "summaryCacheUnavailable": {
+    "message": "本機快取暫時無法使用，本次結果可能不會儲存"
+  },
+  "unknownTitle": {
+    "message": "未知標題"
+  },
+  "errorUnexpected": {
+    "message": "發生錯誤，請稍後再試"
+  },
+  "errorEmptyTranscript": {
+    "message": "找不到有效字幕文字，請確認影片有字幕且語言可辨識"
+  },
+  "errorYoutubeCaptionLoad": {
+    "message": "字幕載入失敗，請重新整理頁面後再試"
+  },
+  "errorYoutubeCaptionUnavailable": {
+    "message": "此影片目前沒有可用字幕，請嘗試按播放器的 CC 按鈕開啟字幕"
+  },
+  "errorCaptionPlayerNotReady": {
+    "message": "播放器尚未就緒，請稍後重試"
+  },
+  "errorCaptionLoadTimeout": {
+    "message": "字幕載入逾時，請重試"
+  },
+  "errorCaptionChangedDuringLoad": {
+    "message": "取得期間字幕設定已變更，已保留你的選擇，請重試"
+  },
+  "errorPageNotReady": {
+    "message": "頁面尚未載入完成，請重新整理後再試"
+  },
+  "errorCaptionService": {
+    "message": "字幕服務暫時無法使用，正在嘗試其他方式…"
+  },
+  "errorNoCaptions": {
+    "message": "此影片未提供字幕"
+  },
+  "errorNoPreferredYoutubeCaptions": {
+    "message": "此影片沒有中文、英文或日文字幕"
+  },
+  "errorNotYoutubeVideo": {
+    "message": "請在 YouTube 影片頁面使用此功能"
+  },
+  "errorContentFiltered": {
+    "message": "內容已被安全篩選器攔截"
+  },
+  "errorApiKeyRequiredForProvider": {
+    "message": "請先在擴充功能彈出視窗中設定 $PROVIDER$ API Key",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiKeyRequired": {
+    "message": "請先在擴充功能彈出視窗中設定 API Key"
+  },
+  "errorApiRejected": {
+    "message": "API 拒絕了請求（$STATUS$）",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiKeyInvalid": {
+    "message": "API Key 無效或無權存取此模型（$STATUS$），請在擴充功能設定中檢查",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiInsufficientBalance": {
+    "message": "AI 服務商帳戶餘額或配額不足，請至服務商控制台儲值或檢查用量"
+  },
+  "errorApiRateLimited": {
+    "message": "請求過於頻繁，已被 AI 服務商限流，請稍後再試"
+  },
+  "errorApiContextTooLong": {
+    "message": "內容超出目前模型的上下文長度，請改用上下文更大的模型"
+  },
+  "errorApiModelNotFound": {
+    "message": "服務商找不到目前的模型，可能已下架或帳戶無權使用，請在設定中更換模型"
+  },
+  "errorAiUnavailable": {
+    "message": "AI 服務暫時無法使用，請稍後再試"
+  },
+  "errorUnreadableStream": {
+    "message": "無法讀取回應串流"
+  },
+  "errorFirstResponseTimeout": {
+    "message": "AI 首次回應逾時，請稍後再試"
+  },
+  "errorStreamStalled": {
+    "message": "AI 回應串流停滯，請稍後再試"
+  },
+  "errorStreamFailed": {
+    "message": "串流請求失敗"
+  },
+  "errorNetworkRequestFailed": {
+    "message": "網路請求在自動重試後仍然失敗"
+  },
+  "errorTranscriptTooLong": {
+    "message": "字幕對目前模型而言過長，繼續處理會產生過多 API 請求。請選擇上下文視窗更大的模型。"
+  },
+  "errorTranslationEmpty": {
+    "message": "AI 傳回了空白翻譯"
+  },
+  "errorTranslationIncomplete": {
+    "message": "AI 傳回的字幕不完整，或未涵蓋全部原始字幕"
+  },
+  "errorTranslationInvalidLine": {
+    "message": "AI 傳回了無法解析的字幕行"
+  },
+  "errorTranslationInvalidLineFields": {
+    "message": "AI 傳回的字幕行缺少有效欄位"
+  },
+  "errorTranslationTimestampRange": {
+    "message": "AI 傳回的字幕時間戳格式無效或超出目標範圍"
+  },
+  "errorTranslationTimestampOrder": {
+    "message": "AI 傳回的字幕時間戳順序錯誤"
+  },
+  "errorTranslationAfterComplete": {
+    "message": "AI 在完成標記後仍傳回了內容"
+  },
+  "errorTranslationAttemptLimit": {
+    "message": "字幕翻譯重試次數已達上限"
+  },
+  "errorTranslationValidation": {
+    "message": "字幕翻譯格式驗證失敗"
+  },
+  "modelDescDeepseekV4Flash": {
+    "message": "快速實惠的 V4.1 Flash，適合日常使用"
+  },
+  "modelDescDeepseekV4": {
+    "message": "推理能力更強，適合複雜內容"
+  },
+  "modelDescGpt61Sol": {
+    "message": "能力與價格均衡，始終啟用推理"
+  },
+  "modelDescGpt6Luna": {
+    "message": "低成本高吞吐，適合摘要和字幕翻譯"
+  },
+  "modelDescGpt6Astra": {
+    "message": "OpenAI 最高能力，適合深度分析，成本較高"
+  },
+  "modelDescClaudeSonnet": {
+    "message": "速度與智慧均衡，適合影片摘要"
+  },
+  "modelDescClaudeOpus": {
+    "message": "深度推理，適合複雜內容和長影片"
+  },
+  "modelDescClaudeHaiku": {
+    "message": "快速實惠的字幕翻譯，長輸入採用階梯價格"
+  },
+  "modelDescClaudeFable": {
+    "message": "高難度分析的進階推理模型，成本較高"
+  },
+  "modelDescGemini38Flash": {
+    "message": "高效 Flash 模型，1M 超長上下文"
+  },
+  "modelDescGemini31Pro": {
+    "message": "Pro 預覽版，適合複雜分析，輸入超過 200K tokens 時價格上調"
+  },
+  "modelDescKimiK3": {
+    "message": "1M 上下文旗艦，始終啟用推理"
+  },
+  "modelDescQwenMax": {
+    "message": "旗艦模型，適合深入理解複雜內容"
+  },
+  "modelDescQwenPlus": {
+    "message": "均衡性價比，1M 超長上下文"
+  },
+  "modelDescQwenFlash": {
+    "message": "快速實惠，適合摘要和字幕翻譯"
+  },
+  "modelDescGlm53": {
+    "message": "旗艦推理模型，1M 超長上下文"
+  },
+  "modelDescGlm53Flash": {
+    "message": "經濟型推理模型，1M 超長上下文"
+  },
+  "modelDescGlm53FlashX": {
+    "message": "高速推理模型，1M 超長上下文"
+  },
+  "modelDescGrok4": {
+    "message": "多語言推理模型，500K 上下文"
+  },
+  "onboardingLabel": {
+    "message": "首次使用導覽"
+  },
+  "onboardingStep": {
+    "message": "第 $CURRENT$ / $TOTAL$ 步",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "onboardingSummaryTitle": {
+    "message": "總結和字幕面板在這裡"
+  },
+  "onboardingSummaryBody": {
+    "message": "點擊播放器右上角反白的按鈕，開啟工具面板。「AI 總結」幫你整理重點；「原始字幕」可以閱讀字幕，點擊時間戳跳轉影片。"
+  },
+  "onboardingSubtitleTitle": {
+    "message": "雙語字幕，從這裡開關"
+  },
+  "onboardingSubtitleBody": {
+    "message": "YouTube 的 CC 按鈕旁，反白的翻譯按鈕用於開關目前影片的雙語字幕。儲存 API Key 後，就能在播放器裡同時看原文和譯文。語言和字幕樣式可在擴充功能設定裡調整。"
+  },
+  "onboardingKeyTitle": {
+    "message": "API Key 是什麼？"
+  },
+  "apiKeyExplanation": {
+    "message": "API Key 是 AI 服務商給你的專用存取金鑰，讓這個擴充功能能呼叫 AI 來總結和翻譯影片。"
+  },
+  "apiKeyMembershipHint": {
+    "message": "它不是登入密碼，也不是 ChatGPT 等聊天產品的會員。API 通常單獨計費，請在服務商後台查看餘額和用量。"
+  },
+  "onboardingKeyReady": {
+    "message": "你已經儲存了 API Key，現在可以使用 AI 總結和字幕翻譯了。"
+  },
+  "onboardingOpenPanel": {
+    "message": "開啟面板看看"
+  },
+  "onboardingNext": {
+    "message": "下一步"
+  },
+  "onboardingBack": {
+    "message": "上一步"
+  },
+  "onboardingSkip": {
+    "message": "跳過導覽"
+  },
+  "onboardingLater": {
+    "message": "稍後設定"
+  },
+  "onboardingSetup": {
+    "message": "設定 API Key"
+  },
+  "onboardingDone": {
+    "message": "知道了，開始使用"
+  },
+  "onboardingSetupFallback": {
+    "message": "請點擊瀏覽器工具列的擴充功能圖示，在「AI 模型」裡儲存 API Key。"
+  },
+  "onboardingReplay": {
+    "message": "重新查看使用導覽"
+  },
+  "onboardingReplayHint": {
+    "message": "請先開啟一個 YouTube 影片，再點擊這裡查看導覽。"
+  },
+  "onboardingOpenYouTube": {
+    "message": "開啟 YouTube ↗"
+  },
+  "testBuild": {
+    "message": "測試版"
+  },
+  "errorTranslationValidationReason": {
+    "message": "字幕翻譯校驗失敗：$1。請重試本段。"
+  },
+  "captionValidationFormat": {
+    "message": "模型回傳的資料結構不符要求"
+  },
+  "captionValidationSource": {
+    "message": "模型修改或遺漏了原文"
+  },
+  "captionValidationTiming": {
+    "message": "斷句位置缺少可靠時間資訊"
+  },
+  "captionValidationLength": {
+    "message": "字幕仍然過長"
+  },
+  "captionValidationUploaded": {
+    "message": "模型改變了上傳字幕的分段"
+  },
+  "exportCaptionDiagnostics": {
+    "message": "匯出字幕診斷"
+  },
+  "captionDiagnosticsTitle": {
+    "message": "本機測試診斷：包含原始字幕與模型回應，不含 API 金鑰。"
+  }
 }

@@ -1,278 +1,944 @@
 {
-  "preferredCaptionLanguageLabel": {"message": "Preferred source caption language"},
-  "preferredCaptionLanguageHint": {"message": "Match the audio language first, then this preference, then the first caption track. Choose a suggestion or enter a code such as en, ja, or ar. Independent of summary and translation language."},
-  "errorYoutubeRateLimited": {"message": "YouTube is limiting caption requests. Please wait about $1 seconds before retrying."},
-  "extensionName": { "message": "YouTube AI Summary & Translation" },
-  "extensionDescription": { "message": "Summarize YouTube videos, translate captions, and watch with bilingual subtitles using your choice of AI" },
-  "popupSubtitle": { "message": "Summarize videos and translate captions" },
-  "settingsTabsAria": { "message": "Settings categories" },
-  "generalTab": { "message": "General" },
-  "subtitlesTab": { "message": "Subtitles" },
-  "aiControlsTab": { "message": "AI control" },
-  "aiModelsTab": { "message": "AI models" },
-  "aiControlsTitle": { "message": "AI control" },
-  "aiControlsHint": { "message": "Use custom instructions for domain terminology and tune caption translation context." },
-  "customPromptLabel": { "message": "Custom instruction" },
-  "customPromptHint": { "message": "Enable one at a time for newly generated caption translations, summaries, and summary translations." },
-  "customPromptNone": { "message": "No custom instruction" },
-  "newPrompt": { "message": "New" },
-  "editPrompt": { "message": "Edit" },
-  "deletePrompt": { "message": "Delete" },
-  "promptNameLabel": { "message": "Preset name" },
-  "promptNamePlaceholder": { "message": "For example: League terminology" },
-  "promptInstructionLabel": { "message": "Instruction" },
-  "promptInstructionPlaceholder": { "message": "For example: Use official localized champion and item names; keep ADC in English." },
-  "cancel": { "message": "Cancel" },
-  "savePrompt": { "message": "Save instruction" },
-  "promptSaved": { "message": "Instruction saved and enabled" },
-  "promptDeleted": { "message": "Instruction deleted" },
-  "deletePromptConfirm": { "message": "Delete the instruction “$NAME$”?", "placeholders": { "name": { "content": "$1" } } },
-  "promptNameRequired": { "message": "Enter a preset name." },
-  "promptNameTooLong": { "message": "Preset names cannot exceed 30 characters." },
-  "promptNameDuplicate": { "message": "An instruction with this name already exists." },
-  "promptInstructionRequired": { "message": "Enter an instruction." },
-  "promptInstructionTooLong": { "message": "Instructions cannot exceed 500 characters." },
-  "promptProfileLimit": { "message": "You can save up to 10 instructions." },
-  "translationChunkLabel": { "message": "Caption translation chunk" },
-  "translationChunkFast": { "message": "Fast · 30 sec / 2,000 chars" },
-  "translationChunkBalanced": { "message": "Balanced · 60 sec / 4,000 chars" },
-  "translationChunkContext": { "message": "Long context · 120 sec / 8,000 chars" },
-  "translationChunkFastHint": { "message": "Shows the first translations sooner, with less context and more requests." },
-  "translationChunkBalancedHint": { "message": "Balances response time, context, and request count for everyday use." },
-  "translationChunkContextHint": { "message": "Provides more domain context and fewer requests, but each batch responds more slowly." },
-  "customPromptCacheTitle": { "message": "Existing results do not update automatically" },
-  "customPromptCacheHint": { "message": "After changing an instruction or chunk size, use Retranslate section/all or Summarize again." },
-  "promptSyncHint": { "message": "Instructions sync through Chrome and are written only when you click Save." },
-  "generalSettingsTitle": { "message": "General settings" },
-  "generalSettingsHint": { "message": "Choose the popup interface language and the target language for summaries and caption translations." },
-  "subtitleSettingsTitle": { "message": "Player subtitles" },
-  "subtitleSettingsHint": { "message": "Control how source and translated captions appear in the player." },
-  "subtitlePreviewAria": { "message": "Bilingual subtitle style preview" },
-  "subtitlePreviewLabel": { "message": "Live preview" },
-  "subtitlePreviewSource": { "message": "Every idea starts with a question." },
-  "subtitlePreviewTranslation": { "message": "每个想法都始于一个问题。" },
-  "sourceSubtitleStyle": { "message": "Source style" },
-  "translationSubtitleStyle": { "message": "Translation style" },
-  "fontSizeLabel": { "message": "Font size" },
-  "textColorLabel": { "message": "Text color" },
-  "subtitlePositionTitle": { "message": "Subtitle position" },
-  "subtitlePositionPresetLabel": { "message": "Position preset" },
-  "subtitlePositionBottom": { "message": "Bottom center" },
-  "subtitlePositionRaised": { "message": "Above bottom" },
-  "subtitlePositionCenter": { "message": "Center" },
-  "subtitlePositionTop": { "message": "Top center" },
-  "subtitlePositionCustom": { "message": "Custom" },
-  "subtitlePositionHorizontal": { "message": "Horizontal position (left → right)" },
-  "subtitlePositionVertical": { "message": "Vertical position (top → bottom)" },
-  "subtitleBackgroundStyle": { "message": "Background box" },
-  "backgroundOpacityLabel": { "message": "Background opacity" },
-  "subtitleMaxWidthLabel": { "message": "Maximum subtitle width" },
-  "aiSettingsTitle": { "message": "AI models" },
-  "aiSettingsHint": { "message": "Choose a model and save the API key for its provider." },
-  "setupRequiredBadge": { "message": "Setup required" },
-  "setupGuideTitle": { "message": "Complete 3 steps to get started" },
-  "setupStepChoose": { "message": "Choose an AI provider and model" },
-  "setupStepGetKey": { "message": "Create an API key in the provider console" },
-  "setupStepPaste": { "message": "Paste the key and save" },
-  "setupCompleteTitle": { "message": "Setup complete" },
-  "setupCompleteHint": { "message": "You can now open a captioned YouTube video to summarize or translate it." },
-  "aiTabNeedsSetup": { "message": "AI models, API key setup required" },
-  "apiKeyStateMissing": { "message": "Not configured" },
-  "apiKeyStateSaved": { "message": "Saved on this device" },
-  "apiKeyStateModified": { "message": "Unsaved changes" },
-  "openProviderApiKeyPage": { "message": "Get a $PROVIDER$ API key ↗", "placeholders": { "provider": { "content": "$1" } } },
-  "apiKeyStorageHint": { "message": "The key stays on this device and is not synced by Chrome." },
-  "apiUsageBillingHint": { "message": "You only need one provider; API usage and charges belong to that provider." },
-  "apiKeyRequiredInline": { "message": "Paste an API key first." },
-  "saveApiKey": { "message": "Save API key" },
-  "updateApiKey": { "message": "Update API key" },
-  "apiKeySaved": { "message": "API key saved" },
-  "autoSaveHint": { "message": "Changes save automatically" },
-  "providerLabel": { "message": "AI provider" },
-  "modelLabel": { "message": "Model" },
-  "uiLanguageLabel": { "message": "Interface language" },
-  "uiLanguageHint": { "message": "Used throughout the extension interface; does not affect summaries or caption translations" },
-  "outputLanguageLabel": { "message": "Summary and translation language" },
-  "outputLanguageHint": { "message": "Used for both AI summaries and caption translations" },
-  "learningModeLabel": { "message": "Learning mode" },
-  "learningModeHint": { "message": "Show translations only on hover; unavailable when Translation only is enabled" },
-  "translationOnlyLabel": { "message": "Translation only" },
-  "translationOnlyHint": { "message": "Hide source captions and keep translations visible" },
-  "bilingualDefaultLabel": { "message": "Enable player subtitles by default" },
-  "bilingualDefaultHint": { "message": "You can still toggle each video from the player" },
-  "paramSizeLabel": { "message": "Parameter class" },
-  "contextWindowLabel": { "message": "Context window" },
-  "descriptionLabel": { "message": "Description" },
-  "showKey": { "message": "Show" },
-  "hideKey": { "message": "Hide" },
-  "toggleKeyTitle": { "message": "Show or hide" },
-  "getApiKey": { "message": "Get an API key" },
-  "saveSettings": { "message": "Save settings" },
-  "saveAiSettings": { "message": "Save AI configuration" },
-  "aiSettingsSaved": { "message": "AI configuration saved" },
-  "settingsSaved": { "message": "Settings saved" },
-  "saveFailed": { "message": "Could not save settings" },
-  "dataDisclosure": { "message": "When you summarize or translate, the video transcript and API Key are sent directly to your selected AI provider. The developer does not receive this data." },
-  "privacyPolicy": { "message": "Privacy policy" },
-  "clearAllApiKeys": { "message": "Delete all API Keys on this device" },
-  "clearAllApiKeysConfirm": { "message": "Delete all API Keys saved on this device?" },
-  "allApiKeysCleared": { "message": "All API Keys deleted" },
-  "clearApiKeysFailed": { "message": "Could not delete API Keys" },
-  "popupFooter": { "message": "Open a YouTube video and click “AI Summary & Translation” in the player" },
-
-  "openAiTools": { "message": "AI Summary & Translation" },
-  "aiSummary": { "message": "AI Summary" },
-  "resetWidthTitle": { "message": "Reset width" },
-  "closeTitle": { "message": "Close" },
-  "rawTranscript": { "message": "Raw captions" },
-  "askVideo": { "message": "Ask" },
-  "askPlaceholder": { "message": "Ask about this video… (Enter to send, Shift+Enter for a new line)" },
-  "askSend": { "message": "Send" },
-  "askNewChat": { "message": "New chat" },
-  "askEmptyHint": { "message": "Ask what the video says, why the speaker claims something, or where a topic comes up. Answers are based on the captions and link to the matching moments." },
-  "askCondensedNotice": { "message": "This video is long, so answers are based on condensed caption notes; some details may be missing." },
-  "askPreparing": { "message": "Reading the captions…" },
-  "askStopped": { "message": "Stopped." },
-  "bilingualSubtitles": { "message": "Bilingual subtitles" },
-  "enableBilingualSubtitles": { "message": "Enable bilingual subtitles" },
-  "disableBilingualSubtitles": { "message": "Disable bilingual subtitles" },
-  "bilingualTranslating": { "message": "Translating current captions…" },
-  "bilingualRetry": { "message": "Retry" },
-  "bilingualSetupRequired": { "message": "Configure an API key in the extension first" },
-  "aiSetupRequiredPanel": { "message": "No $PROVIDER$ API key is configured. Raw captions are still available. To summarize or translate, click the extension icon marked “!” in the browser toolbar and finish setup.", "placeholders": { "provider": { "content": "$1" } } },
-  "actionSetupRequired": { "message": "Configure a $PROVIDER$ API key", "placeholders": { "provider": { "content": "$1" } } },
-  "timestamp": { "message": "Timestamps" },
-  "copy": { "message": "Copy" },
-  "captionLanguageAria": { "message": "Caption language" },
-  "sourceView": { "message": "Source" },
-  "translationView": { "message": "Translation" },
-  "translateSection": { "message": "Translate section" },
-  "retranslateSection": { "message": "Retranslate section" },
-  "translateAll": { "message": "Translate all" },
-  "retranslateAll": { "message": "Retranslate all" },
-  "starting": { "message": "Starting..." },
-  "aiThinking": { "message": "AI is thinking..." },
-  "copied": { "message": "Copied to clipboard" },
-  "elapsedSeconds": { "message": "Elapsed $SECONDS$s", "placeholders": { "seconds": { "content": "$1" } } },
-  "summarizeAgain": { "message": "Summarize again" },
-  "loadEarlierCaptions": { "message": "Scroll up to load earlier captions" },
-  "loadLaterCaptions": { "message": "Scroll down to load later captions" },
-  "sectionRange": { "message": "Section $CURRENT$/$TOTAL$ · $START$–$END$", "placeholders": { "current": { "content": "$1" }, "total": { "content": "$2" }, "start": { "content": "$3" }, "end": { "content": "$4" } } },
-  "sectionNotTranslated": { "message": "This section has not been translated. Click “Translate section”." },
-  "cacheJustNow": { "message": "just now" },
-  "cacheMinutesAgo": { "message": "$COUNT$ min ago", "placeholders": { "count": { "content": "$1" } } },
-  "cacheHoursAgo": { "message": "$COUNT$ hr ago", "placeholders": { "count": { "content": "$1" } } },
-  "cacheDaysAgo": { "message": "$COUNT$ days ago", "placeholders": { "count": { "content": "$1" } } },
-  "cacheMonthsAgo": { "message": "$COUNT$ months ago", "placeholders": { "count": { "content": "$1" } } },
-  "cachedAt": { "message": "Cached $AGE$", "placeholders": { "age": { "content": "$1" } } },
-  "translationAllAlreadyDone": { "message": "Full translation is already complete" },
-  "translationSectionAlreadyDone": { "message": "This section is already translated" },
-  "translatingAllProgress": { "message": "Translating all $COMPLETED$/$TOTAL$", "placeholders": { "completed": { "content": "$1" }, "total": { "content": "$2" } } },
-  "translatingSectionProgress": { "message": "Translating section $CURRENT$/$TOTAL$", "placeholders": { "current": { "content": "$1" }, "total": { "content": "$2" } } },
-  "repairingSectionFormat": { "message": "Repairing output format for section $CURRENT$", "placeholders": { "current": { "content": "$1" } } },
-  "clearTranslationCache": {"message": "Clear video caption and translation cache"},
-  "clearTranslationCacheTitle": {"message": "Remove this video’s source captions and saved translations, then reload captions. Enabled bilingual subtitles will translate again. AI summaries are kept."},
-  "clearingTranslationCache": {"message": "Clearing caption and translation cache…"},
-  "translationCacheCleared": {"message": "Caption and translation cache cleared."},
-  "translationCacheClearFailed": {"message": "Could not clear caption and translation cache. Please try again."},
-  "translationCacheWriteFailed": { "message": "Translation finished, but it could not be saved locally" },
-  "translationAllDone": { "message": "Full translation complete" },
-  "translationSectionDone": { "message": "Section translation complete" },
-  "translationFailed": { "message": "Caption translation failed. Try again later." },
-  "translationStopped": { "message": "Translation stopped: $ERROR$", "placeholders": { "error": { "content": "$1" } } },
-  "fetchingTranscript": { "message": "Fetching captions..." },
-  "generatingSummary": { "message": "AI is generating a summary..." },
-  "translateSummaryTo": { "message": "Translate to $LANGUAGE$", "placeholders": { "language": { "content": "$1" } } },
-  "translatingSummaryTo": { "message": "Translating to $LANGUAGE$...", "placeholders": { "language": { "content": "$1" } } },
-  "summaryTranslationFailed": { "message": "Summary translation failed; the original summary was kept" },
-  "summaryCacheUnavailable": { "message": "Local cache is unavailable; this result might not be saved" },
-  "unknownTitle": { "message": "Unknown title" },
-
-  "errorUnexpected": { "message": "Something went wrong. Try again later." },
-  "errorEmptyTranscript": { "message": "No usable captions were found. Make sure this video has recognizable captions." },
-  "errorYoutubeCaptionLoad": { "message": "Could not load captions. Refresh the page and try again." },
-  "errorYoutubeCaptionUnavailable": { "message": "No captions are currently available. Try enabling captions with the player’s CC button." },
-  "errorCaptionPlayerNotReady": { "message": "The player is not ready yet. Please try again in a moment." },
-  "errorCaptionLoadTimeout": { "message": "Captions took too long to load. Please try again." },
-  "errorCaptionChangedDuringLoad": { "message": "Caption settings changed while loading. Your choice was kept; please try again." },
-  "errorPageNotReady": { "message": "The page has not finished loading. Refresh and try again." },
-  "errorCaptionService": { "message": "The caption service is temporarily unavailable. Trying another method…" },
-  "errorNoCaptions": { "message": "This video does not provide captions." },
-  "errorNoPreferredYoutubeCaptions": { "message": "This video has no Chinese, English, or Japanese captions." },
-  "errorNotYoutubeVideo": { "message": "Use this feature on a YouTube video page." },
-  "errorContentFiltered": { "message": "The content was blocked by the safety filter." },
-  "errorApiKeyRequiredForProvider": { "message": "Configure a $PROVIDER$ API key in the extension popup first", "placeholders": { "provider": { "content": "$1" } } },
-  "errorApiKeyRequired": { "message": "Configure an API key in the extension popup first" },
-  "errorApiRejected": { "message": "The API rejected the request ($STATUS$).", "placeholders": { "status": { "content": "$1" } } },
-  "errorApiKeyInvalid": { "message": "The API key is invalid or lacks access to this model ($STATUS$). Check it in the extension settings.", "placeholders": { "status": { "content": "$1" } } },
-  "errorApiInsufficientBalance": { "message": "Your AI provider account is out of balance or quota. Top up or check usage in the provider's console." },
-  "errorApiRateLimited": { "message": "Too many requests: the AI provider is rate-limiting you. Try again shortly." },
-  "errorApiContextTooLong": { "message": "The content exceeds the selected model's context length. Choose a model with a larger context window." },
-  "errorApiModelNotFound": { "message": "The provider could not find the selected model. It may be retired or unavailable to your account; choose another model in settings." },
-  "errorAiUnavailable": { "message": "The AI service is temporarily unavailable. Try again later." },
-  "errorUnreadableStream": { "message": "Could not read the response stream." },
-  "errorFirstResponseTimeout": { "message": "The AI response timed out. Try again later." },
-  "errorStreamStalled": { "message": "The AI response stalled. Try again later." },
-  "errorStreamFailed": { "message": "The streaming request failed." },
-  "errorNetworkRequestFailed": { "message": "The network request still failed after automatic retries." },
-  "errorTranscriptTooLong": { "message": "This transcript is too long for the selected model without excessive API calls. Choose a model with a larger context window." },
-  "errorTranslationEmpty": { "message": "The AI returned an empty translation." },
-  "errorTranslationIncomplete": { "message": "The AI caption response is incomplete or does not cover every source caption." },
-  "errorTranslationInvalidLine": { "message": "The AI returned an invalid caption line." },
-  "errorTranslationInvalidLineFields": { "message": "The AI returned a caption line with invalid fields." },
-  "errorTranslationTimestampRange": { "message": "The AI returned an invalid or out-of-range caption timestamp." },
-  "errorTranslationTimestampOrder": { "message": "The AI returned caption timestamps out of order." },
-  "errorTranslationAfterComplete": { "message": "The AI returned content after the completion marker." },
-  "errorTranslationAttemptLimit": { "message": "The caption translation retry limit was reached." },
-  "errorTranslationValidation": { "message": "Caption translation format validation failed." },
-
-  "modelDescDeepseekV4Flash": { "message": "Fast and economical V4.1 Flash for everyday use" },
-  "modelDescDeepseekV4": { "message": "Stronger reasoning for complex content" },
-  "modelDescGpt61Sol": { "message": "Strong capability at a balanced price; reasoning always on" },
-  "modelDescGpt6Luna": { "message": "Low-cost, high-volume summaries and subtitle translation" },
-  "modelDescGpt6Astra": { "message": "Highest OpenAI capability for demanding analysis; higher cost" },
-  "modelDescClaudeSonnet": { "message": "Balanced speed and intelligence for summaries" },
-  "modelDescClaudeOpus": { "message": "Deep reasoning for complex and long videos" },
-  "modelDescClaudeHaiku": { "message": "Fast, economical subtitle translation; tiered pricing for long inputs" },
-  "modelDescClaudeFable": { "message": "Advanced reasoning for demanding analysis; higher cost" },
-  "modelDescGemini38Flash": { "message": "Efficient Flash model with a 1M context window" },
-  "modelDescGemini31Pro": { "message": "Pro preview for complex analysis; tiered pricing above 200K input tokens" },
-  "modelDescKimiK3": { "message": "1M-context flagship with always-on reasoning" },
-  "modelDescQwenMax": { "message": "Flagship model for deep understanding of complex content" },
-  "modelDescQwenPlus": { "message": "Balanced value with a 1M context window" },
-  "modelDescQwenFlash": { "message": "Fast, economical summaries and subtitle translation" },
-  "modelDescGlm53": { "message": "Flagship reasoning with a 1M context window" },
-  "modelDescGlm53Flash": { "message": "Economical reasoning model with a 1M context window" },
-  "modelDescGlm53FlashX": { "message": "High-speed reasoning model with a 1M context window" },
-  "modelDescGrok4": { "message": "Multilingual reasoning with a 500K context window" },
-  "onboardingLabel": {"message": "Getting started"},
-  "onboardingStep": {"message": "Step $CURRENT$ of $TOTAL$", "placeholders": {"current": {"content": "$1"}, "total": {"content": "$2"}}},
-  "onboardingSummaryTitle": {"message": "Your summary and transcript panel"},
-  "onboardingSummaryBody": {"message": "Click the highlighted button at the top right of the player to open the panel. Use AI Summary for key points, or Transcript to read captions and jump to a moment in the video."},
-  "onboardingSubtitleTitle": {"message": "Bilingual subtitles, right in the player"},
-  "onboardingSubtitleBody": {"message": "The highlighted button next to YouTube’s CC button toggles bilingual subtitles for this video. Once an API key is saved, captions can appear with a translation. Adjust their language and appearance in extension settings."},
-  "onboardingKeyTitle": {"message": "What is an API key?"},
-  "apiKeyExplanation": {"message": "An API key is a private access key from an AI provider. It lets this extension ask that provider’s AI to summarize and translate videos."},
-  "apiKeyMembershipHint": {"message": "It is separate from your login password or a chat subscription such as ChatGPT. API usage is usually billed separately; check your balance and usage with the provider."},
-  "onboardingKeyReady": {"message": "You already have an API key saved. You can now use AI Summary and subtitle translation."},
-  "onboardingOpenPanel": {"message": "Open the panel and take a look"},
-  "onboardingNext": {"message": "Next"},
-  "onboardingBack": {"message": "Back"},
-  "onboardingSkip": {"message": "Skip tour"},
-  "onboardingLater": {"message": "Later"},
-  "onboardingSetup": {"message": "Set up API key"},
-  "onboardingDone": {"message": "Got it"},
-  "onboardingSetupFallback": {"message": "Click this extension’s icon in the browser toolbar, then open AI Models to save your API key."},
-  "onboardingReplay": {"message": "View the getting-started tour"},
-  "onboardingReplayHint": {"message": "Open a YouTube video, then click this button again to see the tour."},
-  "onboardingOpenYouTube": {"message": "Open YouTube ↗"},
-  "testBuild": {"message": "TEST"},
-  "errorTranslationValidationReason": {"message": "Caption translation failed validation: $1. Retry this section."},
-  "captionValidationFormat": {"message": "the model returned an unexpected response structure"},
-  "captionValidationSource": {"message": "the model changed or omitted source text"},
-  "captionValidationTiming": {"message": "the selected split has no reliable timestamp"},
-  "captionValidationLength": {"message": "the subtitles are still too long"},
-  "captionValidationUploaded": {"message": "the model changed uploaded caption boundaries"},
-  "exportCaptionDiagnostics": { "message": "Export caption diagnostics" },
-  "captionDiagnosticsTitle": { "message": "Local test diagnostics: source captions and model responses; no API credentials." }
+  "preferredCaptionLanguageLabel": {
+    "message": "Preferred source caption language"
+  },
+  "preferredCaptionLanguageHint": {
+    "message": "Match the audio language first, then this preference, then the first caption track. Choose a suggestion or enter a code such as en, ja, or ar. Independent of summary and translation language."
+  },
+  "errorYoutubeRateLimited": {
+    "message": "YouTube is limiting caption requests. Please wait about $1 seconds before retrying."
+  },
+  "extensionName": {
+    "message": "YouTube AI Summary (Custom Prompt)"
+  },
+  "extensionDescription": {
+    "message": "Summarize YouTube videos, translate captions, and watch with bilingual subtitles using your choice of AI"
+  },
+  "popupSubtitle": {
+    "message": "Summarize videos and translate captions"
+  },
+  "settingsTabsAria": {
+    "message": "Settings categories"
+  },
+  "generalTab": {
+    "message": "General"
+  },
+  "subtitlesTab": {
+    "message": "Subtitles"
+  },
+  "aiControlsTab": {
+    "message": "AI control"
+  },
+  "aiModelsTab": {
+    "message": "AI models"
+  },
+  "aiControlsTitle": {
+    "message": "AI control"
+  },
+  "aiControlsHint": {
+    "message": "Use custom instructions for domain terminology and tune caption translation context."
+  },
+  "customPromptLabel": {
+    "message": "Custom instruction"
+  },
+  "customPromptHint": {
+    "message": "Enable one at a time for newly generated caption translations, summaries, and summary translations."
+  },
+  "customPromptNone": {
+    "message": "No custom instruction"
+  },
+  "newPrompt": {
+    "message": "New"
+  },
+  "editPrompt": {
+    "message": "Edit"
+  },
+  "deletePrompt": {
+    "message": "Delete"
+  },
+  "promptNameLabel": {
+    "message": "Preset name"
+  },
+  "promptNamePlaceholder": {
+    "message": "For example: League terminology"
+  },
+  "promptInstructionLabel": {
+    "message": "Instruction"
+  },
+  "promptInstructionPlaceholder": {
+    "message": "For example: Use official localized champion and item names; keep ADC in English."
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "savePrompt": {
+    "message": "Save instruction"
+  },
+  "promptSaved": {
+    "message": "Instruction saved and enabled"
+  },
+  "promptDeleted": {
+    "message": "Instruction deleted"
+  },
+  "deletePromptConfirm": {
+    "message": "Delete the instruction “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "promptNameRequired": {
+    "message": "Enter a preset name."
+  },
+  "promptNameTooLong": {
+    "message": "Preset names cannot exceed 30 characters."
+  },
+  "promptNameDuplicate": {
+    "message": "An instruction with this name already exists."
+  },
+  "promptInstructionRequired": {
+    "message": "Enter an instruction."
+  },
+  "promptInstructionTooLong": {
+    "message": "Instructions cannot exceed 500 characters."
+  },
+  "promptProfileLimit": {
+    "message": "You can save up to 10 instructions."
+  },
+  "translationChunkLabel": {
+    "message": "Caption translation chunk"
+  },
+  "translationChunkFast": {
+    "message": "Fast · 30 sec / 2,000 chars"
+  },
+  "translationChunkBalanced": {
+    "message": "Balanced · 60 sec / 4,000 chars"
+  },
+  "translationChunkContext": {
+    "message": "Long context · 120 sec / 8,000 chars"
+  },
+  "translationChunkFastHint": {
+    "message": "Shows the first translations sooner, with less context and more requests."
+  },
+  "translationChunkBalancedHint": {
+    "message": "Balances response time, context, and request count for everyday use."
+  },
+  "translationChunkContextHint": {
+    "message": "Provides more domain context and fewer requests, but each batch responds more slowly."
+  },
+  "customPromptCacheTitle": {
+    "message": "Existing results do not update automatically"
+  },
+  "customPromptCacheHint": {
+    "message": "After changing an instruction or chunk size, use Retranslate section/all or Summarize again."
+  },
+  "promptSyncHint": {
+    "message": "Instructions sync through Chrome and are written only when you click Save."
+  },
+  "generalSettingsTitle": {
+    "message": "General settings"
+  },
+  "generalSettingsHint": {
+    "message": "Choose the popup interface language and the target language for summaries and caption translations."
+  },
+  "subtitleSettingsTitle": {
+    "message": "Player subtitles"
+  },
+  "subtitleSettingsHint": {
+    "message": "Control how source and translated captions appear in the player."
+  },
+  "subtitlePreviewAria": {
+    "message": "Bilingual subtitle style preview"
+  },
+  "subtitlePreviewLabel": {
+    "message": "Live preview"
+  },
+  "subtitlePreviewSource": {
+    "message": "Every idea starts with a question."
+  },
+  "subtitlePreviewTranslation": {
+    "message": "每个想法都始于一个问题。"
+  },
+  "sourceSubtitleStyle": {
+    "message": "Source style"
+  },
+  "translationSubtitleStyle": {
+    "message": "Translation style"
+  },
+  "fontSizeLabel": {
+    "message": "Font size"
+  },
+  "textColorLabel": {
+    "message": "Text color"
+  },
+  "subtitlePositionTitle": {
+    "message": "Subtitle position"
+  },
+  "subtitlePositionPresetLabel": {
+    "message": "Position preset"
+  },
+  "subtitlePositionBottom": {
+    "message": "Bottom center"
+  },
+  "subtitlePositionRaised": {
+    "message": "Above bottom"
+  },
+  "subtitlePositionCenter": {
+    "message": "Center"
+  },
+  "subtitlePositionTop": {
+    "message": "Top center"
+  },
+  "subtitlePositionCustom": {
+    "message": "Custom"
+  },
+  "subtitlePositionHorizontal": {
+    "message": "Horizontal position (left → right)"
+  },
+  "subtitlePositionVertical": {
+    "message": "Vertical position (top → bottom)"
+  },
+  "subtitleBackgroundStyle": {
+    "message": "Background box"
+  },
+  "backgroundOpacityLabel": {
+    "message": "Background opacity"
+  },
+  "subtitleMaxWidthLabel": {
+    "message": "Maximum subtitle width"
+  },
+  "aiSettingsTitle": {
+    "message": "AI models"
+  },
+  "aiSettingsHint": {
+    "message": "Choose a model and save the API key for its provider."
+  },
+  "setupRequiredBadge": {
+    "message": "Setup required"
+  },
+  "setupGuideTitle": {
+    "message": "Complete 3 steps to get started"
+  },
+  "setupStepChoose": {
+    "message": "Choose an AI provider and model"
+  },
+  "setupStepGetKey": {
+    "message": "Create an API key in the provider console"
+  },
+  "setupStepPaste": {
+    "message": "Paste the key and save"
+  },
+  "setupCompleteTitle": {
+    "message": "Setup complete"
+  },
+  "setupCompleteHint": {
+    "message": "You can now open a captioned YouTube video to summarize or translate it."
+  },
+  "aiTabNeedsSetup": {
+    "message": "AI models, API key setup required"
+  },
+  "apiKeyStateMissing": {
+    "message": "Not configured"
+  },
+  "apiKeyStateSaved": {
+    "message": "Saved on this device"
+  },
+  "apiKeyStateModified": {
+    "message": "Unsaved changes"
+  },
+  "openProviderApiKeyPage": {
+    "message": "Get a $PROVIDER$ API key ↗",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiKeyStorageHint": {
+    "message": "The key stays on this device and is not synced by Chrome."
+  },
+  "apiUsageBillingHint": {
+    "message": "You only need one provider; API usage and charges belong to that provider."
+  },
+  "apiKeyRequiredInline": {
+    "message": "Paste an API key first."
+  },
+  "saveApiKey": {
+    "message": "Save API key"
+  },
+  "updateApiKey": {
+    "message": "Update API key"
+  },
+  "apiKeySaved": {
+    "message": "API key saved"
+  },
+  "autoSaveHint": {
+    "message": "Changes save automatically"
+  },
+  "providerLabel": {
+    "message": "AI provider"
+  },
+  "modelLabel": {
+    "message": "Model"
+  },
+  "uiLanguageLabel": {
+    "message": "Interface language"
+  },
+  "uiLanguageHint": {
+    "message": "Used throughout the extension interface; does not affect summaries or caption translations"
+  },
+  "outputLanguageLabel": {
+    "message": "Summary and translation language"
+  },
+  "outputLanguageHint": {
+    "message": "Used for both AI summaries and caption translations"
+  },
+  "learningModeLabel": {
+    "message": "Learning mode"
+  },
+  "learningModeHint": {
+    "message": "Show translations only on hover; unavailable when Translation only is enabled"
+  },
+  "translationOnlyLabel": {
+    "message": "Translation only"
+  },
+  "translationOnlyHint": {
+    "message": "Hide source captions and keep translations visible"
+  },
+  "bilingualDefaultLabel": {
+    "message": "Enable player subtitles by default"
+  },
+  "bilingualDefaultHint": {
+    "message": "You can still toggle each video from the player"
+  },
+  "paramSizeLabel": {
+    "message": "Parameter class"
+  },
+  "contextWindowLabel": {
+    "message": "Context window"
+  },
+  "descriptionLabel": {
+    "message": "Description"
+  },
+  "showKey": {
+    "message": "Show"
+  },
+  "hideKey": {
+    "message": "Hide"
+  },
+  "toggleKeyTitle": {
+    "message": "Show or hide"
+  },
+  "getApiKey": {
+    "message": "Get an API key"
+  },
+  "saveSettings": {
+    "message": "Save settings"
+  },
+  "saveAiSettings": {
+    "message": "Save AI configuration"
+  },
+  "aiSettingsSaved": {
+    "message": "AI configuration saved"
+  },
+  "settingsSaved": {
+    "message": "Settings saved"
+  },
+  "saveFailed": {
+    "message": "Could not save settings"
+  },
+  "dataDisclosure": {
+    "message": "When you summarize or translate, the video transcript and API Key are sent directly to your selected AI provider. The developer does not receive this data."
+  },
+  "privacyPolicy": {
+    "message": "Privacy policy"
+  },
+  "clearAllApiKeys": {
+    "message": "Delete all API Keys on this device"
+  },
+  "clearAllApiKeysConfirm": {
+    "message": "Delete all API Keys saved on this device?"
+  },
+  "allApiKeysCleared": {
+    "message": "All API Keys deleted"
+  },
+  "clearApiKeysFailed": {
+    "message": "Could not delete API Keys"
+  },
+  "popupFooter": {
+    "message": "Open a YouTube video and click “AI Summary & Translation” in the player"
+  },
+  "openAiTools": {
+    "message": "AI Summary & Translation"
+  },
+  "aiSummary": {
+    "message": "AI Summary"
+  },
+  "resetWidthTitle": {
+    "message": "Reset width"
+  },
+  "closeTitle": {
+    "message": "Close"
+  },
+  "rawTranscript": {
+    "message": "Raw captions"
+  },
+  "askVideo": {
+    "message": "Ask"
+  },
+  "askPlaceholder": {
+    "message": "Ask about this video… (Enter to send, Shift+Enter for a new line)"
+  },
+  "askSend": {
+    "message": "Send"
+  },
+  "askNewChat": {
+    "message": "New chat"
+  },
+  "askEmptyHint": {
+    "message": "Ask what the video says, why the speaker claims something, or where a topic comes up. Answers are based on the captions and link to the matching moments."
+  },
+  "askCondensedNotice": {
+    "message": "This video is long, so answers are based on condensed caption notes; some details may be missing."
+  },
+  "askPreparing": {
+    "message": "Reading the captions…"
+  },
+  "askStopped": {
+    "message": "Stopped."
+  },
+  "bilingualSubtitles": {
+    "message": "Bilingual subtitles"
+  },
+  "enableBilingualSubtitles": {
+    "message": "Enable bilingual subtitles"
+  },
+  "disableBilingualSubtitles": {
+    "message": "Disable bilingual subtitles"
+  },
+  "bilingualTranslating": {
+    "message": "Translating current captions…"
+  },
+  "bilingualRetry": {
+    "message": "Retry"
+  },
+  "bilingualSetupRequired": {
+    "message": "Configure an API key in the extension first"
+  },
+  "aiSetupRequiredPanel": {
+    "message": "No $PROVIDER$ API key is configured. Raw captions are still available. To summarize or translate, click the extension icon marked “!” in the browser toolbar and finish setup.",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "actionSetupRequired": {
+    "message": "Configure a $PROVIDER$ API key",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "timestamp": {
+    "message": "Timestamps"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "captionLanguageAria": {
+    "message": "Caption language"
+  },
+  "sourceView": {
+    "message": "Source"
+  },
+  "translationView": {
+    "message": "Translation"
+  },
+  "translateSection": {
+    "message": "Translate section"
+  },
+  "retranslateSection": {
+    "message": "Retranslate section"
+  },
+  "translateAll": {
+    "message": "Translate all"
+  },
+  "retranslateAll": {
+    "message": "Retranslate all"
+  },
+  "starting": {
+    "message": "Starting..."
+  },
+  "aiThinking": {
+    "message": "AI is thinking..."
+  },
+  "copied": {
+    "message": "Copied to clipboard"
+  },
+  "elapsedSeconds": {
+    "message": "Elapsed $SECONDS$s",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "summarizeAgain": {
+    "message": "Summarize again"
+  },
+  "loadEarlierCaptions": {
+    "message": "Scroll up to load earlier captions"
+  },
+  "loadLaterCaptions": {
+    "message": "Scroll down to load later captions"
+  },
+  "sectionRange": {
+    "message": "Section $CURRENT$/$TOTAL$ · $START$–$END$",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "start": {
+        "content": "$3"
+      },
+      "end": {
+        "content": "$4"
+      }
+    }
+  },
+  "sectionNotTranslated": {
+    "message": "This section has not been translated. Click “Translate section”."
+  },
+  "cacheJustNow": {
+    "message": "just now"
+  },
+  "cacheMinutesAgo": {
+    "message": "$COUNT$ min ago",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheHoursAgo": {
+    "message": "$COUNT$ hr ago",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheDaysAgo": {
+    "message": "$COUNT$ days ago",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheMonthsAgo": {
+    "message": "$COUNT$ months ago",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cachedAt": {
+    "message": "Cached $AGE$",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "translationAllAlreadyDone": {
+    "message": "Full translation is already complete"
+  },
+  "translationSectionAlreadyDone": {
+    "message": "This section is already translated"
+  },
+  "translatingAllProgress": {
+    "message": "Translating all $COMPLETED$/$TOTAL$",
+    "placeholders": {
+      "completed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "translatingSectionProgress": {
+    "message": "Translating section $CURRENT$/$TOTAL$",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "repairingSectionFormat": {
+    "message": "Repairing output format for section $CURRENT$",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      }
+    }
+  },
+  "clearTranslationCache": {
+    "message": "Clear video caption and translation cache"
+  },
+  "clearTranslationCacheTitle": {
+    "message": "Remove this video’s source captions and saved translations, then reload captions. Enabled bilingual subtitles will translate again. AI summaries are kept."
+  },
+  "clearingTranslationCache": {
+    "message": "Clearing caption and translation cache…"
+  },
+  "translationCacheCleared": {
+    "message": "Caption and translation cache cleared."
+  },
+  "translationCacheClearFailed": {
+    "message": "Could not clear caption and translation cache. Please try again."
+  },
+  "translationCacheWriteFailed": {
+    "message": "Translation finished, but it could not be saved locally"
+  },
+  "translationAllDone": {
+    "message": "Full translation complete"
+  },
+  "translationSectionDone": {
+    "message": "Section translation complete"
+  },
+  "translationFailed": {
+    "message": "Caption translation failed. Try again later."
+  },
+  "translationStopped": {
+    "message": "Translation stopped: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "fetchingTranscript": {
+    "message": "Fetching captions..."
+  },
+  "generatingSummary": {
+    "message": "AI is generating a summary..."
+  },
+  "translateSummaryTo": {
+    "message": "Translate to $LANGUAGE$",
+    "placeholders": {
+      "language": {
+        "content": "$1"
+      }
+    }
+  },
+  "translatingSummaryTo": {
+    "message": "Translating to $LANGUAGE$...",
+    "placeholders": {
+      "language": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryTranslationFailed": {
+    "message": "Summary translation failed; the original summary was kept"
+  },
+  "summaryCacheUnavailable": {
+    "message": "Local cache is unavailable; this result might not be saved"
+  },
+  "unknownTitle": {
+    "message": "Unknown title"
+  },
+  "errorUnexpected": {
+    "message": "Something went wrong. Try again later."
+  },
+  "errorEmptyTranscript": {
+    "message": "No usable captions were found. Make sure this video has recognizable captions."
+  },
+  "errorYoutubeCaptionLoad": {
+    "message": "Could not load captions. Refresh the page and try again."
+  },
+  "errorYoutubeCaptionUnavailable": {
+    "message": "No captions are currently available. Try enabling captions with the player’s CC button."
+  },
+  "errorCaptionPlayerNotReady": {
+    "message": "The player is not ready yet. Please try again in a moment."
+  },
+  "errorCaptionLoadTimeout": {
+    "message": "Captions took too long to load. Please try again."
+  },
+  "errorCaptionChangedDuringLoad": {
+    "message": "Caption settings changed while loading. Your choice was kept; please try again."
+  },
+  "errorPageNotReady": {
+    "message": "The page has not finished loading. Refresh and try again."
+  },
+  "errorCaptionService": {
+    "message": "The caption service is temporarily unavailable. Trying another method…"
+  },
+  "errorNoCaptions": {
+    "message": "This video does not provide captions."
+  },
+  "errorNoPreferredYoutubeCaptions": {
+    "message": "This video has no Chinese, English, or Japanese captions."
+  },
+  "errorNotYoutubeVideo": {
+    "message": "Use this feature on a YouTube video page."
+  },
+  "errorContentFiltered": {
+    "message": "The content was blocked by the safety filter."
+  },
+  "errorApiKeyRequiredForProvider": {
+    "message": "Configure a $PROVIDER$ API key in the extension popup first",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiKeyRequired": {
+    "message": "Configure an API key in the extension popup first"
+  },
+  "errorApiRejected": {
+    "message": "The API rejected the request ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiKeyInvalid": {
+    "message": "The API key is invalid or lacks access to this model ($STATUS$). Check it in the extension settings.",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiInsufficientBalance": {
+    "message": "Your AI provider account is out of balance or quota. Top up or check usage in the provider's console."
+  },
+  "errorApiRateLimited": {
+    "message": "Too many requests: the AI provider is rate-limiting you. Try again shortly."
+  },
+  "errorApiContextTooLong": {
+    "message": "The content exceeds the selected model's context length. Choose a model with a larger context window."
+  },
+  "errorApiModelNotFound": {
+    "message": "The provider could not find the selected model. It may be retired or unavailable to your account; choose another model in settings."
+  },
+  "errorAiUnavailable": {
+    "message": "The AI service is temporarily unavailable. Try again later."
+  },
+  "errorUnreadableStream": {
+    "message": "Could not read the response stream."
+  },
+  "errorFirstResponseTimeout": {
+    "message": "The AI response timed out. Try again later."
+  },
+  "errorStreamStalled": {
+    "message": "The AI response stalled. Try again later."
+  },
+  "errorStreamFailed": {
+    "message": "The streaming request failed."
+  },
+  "errorNetworkRequestFailed": {
+    "message": "The network request still failed after automatic retries."
+  },
+  "errorTranscriptTooLong": {
+    "message": "This transcript is too long for the selected model without excessive API calls. Choose a model with a larger context window."
+  },
+  "errorTranslationEmpty": {
+    "message": "The AI returned an empty translation."
+  },
+  "errorTranslationIncomplete": {
+    "message": "The AI caption response is incomplete or does not cover every source caption."
+  },
+  "errorTranslationInvalidLine": {
+    "message": "The AI returned an invalid caption line."
+  },
+  "errorTranslationInvalidLineFields": {
+    "message": "The AI returned a caption line with invalid fields."
+  },
+  "errorTranslationTimestampRange": {
+    "message": "The AI returned an invalid or out-of-range caption timestamp."
+  },
+  "errorTranslationTimestampOrder": {
+    "message": "The AI returned caption timestamps out of order."
+  },
+  "errorTranslationAfterComplete": {
+    "message": "The AI returned content after the completion marker."
+  },
+  "errorTranslationAttemptLimit": {
+    "message": "The caption translation retry limit was reached."
+  },
+  "errorTranslationValidation": {
+    "message": "Caption translation format validation failed."
+  },
+  "modelDescDeepseekV4Flash": {
+    "message": "Fast and economical V4.1 Flash for everyday use"
+  },
+  "modelDescDeepseekV4": {
+    "message": "Stronger reasoning for complex content"
+  },
+  "modelDescGpt61Sol": {
+    "message": "Strong capability at a balanced price; reasoning always on"
+  },
+  "modelDescGpt6Luna": {
+    "message": "Low-cost, high-volume summaries and subtitle translation"
+  },
+  "modelDescGpt6Astra": {
+    "message": "Highest OpenAI capability for demanding analysis; higher cost"
+  },
+  "modelDescClaudeSonnet": {
+    "message": "Balanced speed and intelligence for summaries"
+  },
+  "modelDescClaudeOpus": {
+    "message": "Deep reasoning for complex and long videos"
+  },
+  "modelDescClaudeHaiku": {
+    "message": "Fast, economical subtitle translation; tiered pricing for long inputs"
+  },
+  "modelDescClaudeFable": {
+    "message": "Advanced reasoning for demanding analysis; higher cost"
+  },
+  "modelDescGemini38Flash": {
+    "message": "Efficient Flash model with a 1M context window"
+  },
+  "modelDescGemini31Pro": {
+    "message": "Pro preview for complex analysis; tiered pricing above 200K input tokens"
+  },
+  "modelDescKimiK3": {
+    "message": "1M-context flagship with always-on reasoning"
+  },
+  "modelDescQwenMax": {
+    "message": "Flagship model for deep understanding of complex content"
+  },
+  "modelDescQwenPlus": {
+    "message": "Balanced value with a 1M context window"
+  },
+  "modelDescQwenFlash": {
+    "message": "Fast, economical summaries and subtitle translation"
+  },
+  "modelDescGlm53": {
+    "message": "Flagship reasoning with a 1M context window"
+  },
+  "modelDescGlm53Flash": {
+    "message": "Economical reasoning model with a 1M context window"
+  },
+  "modelDescGlm53FlashX": {
+    "message": "High-speed reasoning model with a 1M context window"
+  },
+  "modelDescGrok4": {
+    "message": "Multilingual reasoning with a 500K context window"
+  },
+  "onboardingLabel": {
+    "message": "Getting started"
+  },
+  "onboardingStep": {
+    "message": "Step $CURRENT$ of $TOTAL$",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "onboardingSummaryTitle": {
+    "message": "Your summary and transcript panel"
+  },
+  "onboardingSummaryBody": {
+    "message": "Click the highlighted button at the top right of the player to open the panel. Use AI Summary for key points, or Transcript to read captions and jump to a moment in the video."
+  },
+  "onboardingSubtitleTitle": {
+    "message": "Bilingual subtitles, right in the player"
+  },
+  "onboardingSubtitleBody": {
+    "message": "The highlighted button next to YouTube’s CC button toggles bilingual subtitles for this video. Once an API key is saved, captions can appear with a translation. Adjust their language and appearance in extension settings."
+  },
+  "onboardingKeyTitle": {
+    "message": "What is an API key?"
+  },
+  "apiKeyExplanation": {
+    "message": "An API key is a private access key from an AI provider. It lets this extension ask that provider’s AI to summarize and translate videos."
+  },
+  "apiKeyMembershipHint": {
+    "message": "It is separate from your login password or a chat subscription such as ChatGPT. API usage is usually billed separately; check your balance and usage with the provider."
+  },
+  "onboardingKeyReady": {
+    "message": "You already have an API key saved. You can now use AI Summary and subtitle translation."
+  },
+  "onboardingOpenPanel": {
+    "message": "Open the panel and take a look"
+  },
+  "onboardingNext": {
+    "message": "Next"
+  },
+  "onboardingBack": {
+    "message": "Back"
+  },
+  "onboardingSkip": {
+    "message": "Skip tour"
+  },
+  "onboardingLater": {
+    "message": "Later"
+  },
+  "onboardingSetup": {
+    "message": "Set up API key"
+  },
+  "onboardingDone": {
+    "message": "Got it"
+  },
+  "onboardingSetupFallback": {
+    "message": "Click this extension’s icon in the browser toolbar, then open AI Models to save your API key."
+  },
+  "onboardingReplay": {
+    "message": "View the getting-started tour"
+  },
+  "onboardingReplayHint": {
+    "message": "Open a YouTube video, then click this button again to see the tour."
+  },
+  "onboardingOpenYouTube": {
+    "message": "Open YouTube ↗"
+  },
+  "testBuild": {
+    "message": "TEST"
+  },
+  "errorTranslationValidationReason": {
+    "message": "Caption translation failed validation: $1. Retry this section."
+  },
+  "captionValidationFormat": {
+    "message": "the model returned an unexpected response structure"
+  },
+  "captionValidationSource": {
+    "message": "the model changed or omitted source text"
+  },
+  "captionValidationTiming": {
+    "message": "the selected split has no reliable timestamp"
+  },
+  "captionValidationLength": {
+    "message": "the subtitles are still too long"
+  },
+  "captionValidationUploaded": {
+    "message": "the model changed uploaded caption boundaries"
+  },
+  "exportCaptionDiagnostics": {
+    "message": "Export caption diagnostics"
+  },
+  "captionDiagnosticsTitle": {
+    "message": "Local test diagnostics: source captions and model responses; no API credentials."
+  }
 }

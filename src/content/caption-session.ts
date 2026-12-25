@@ -39,7 +39,6 @@ interface TranslationJob {
   targetEnd: number;
   forceRefresh: boolean;
   sectionId?: number;
-  customInstruction?: string;
 }
 
 export interface CaptionSessionHost {
@@ -421,7 +420,7 @@ export class CaptionSession {
             };
             this.host.currentPanel()?.setTranslationProgress(this.progressText);
           }
-        }, controller.signal, job.customInstruction ?? "", {
+        }, controller.signal, {
           videoId: identity.videoId, providerId: identity.providerId, modelId: identity.modelId,
         },
       );
@@ -442,7 +441,6 @@ export class CaptionSession {
   private enqueueTranslationJob(job: TranslationJob): void {
     if (this.isCacheResetting(this.host.extractor.getVideoId())) return;
     if (!this.transcriptData || job.targetStart > job.targetEnd) return;
-    job.customInstruction ??= this.host.getCustomInstruction();
     const current = this.currentTranslationJob;
     const alreadyCurrent = !this.translationAbort?.signal.aborted && current &&
       current.kind === job.kind &&

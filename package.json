@@ -37,7 +37,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "dompurify": "^3.4.13",
+    "dompurify": "^3.5.2",
     "marked": "^15.0.9",
     "sentencex-wasm": "^0.1.30"
   },

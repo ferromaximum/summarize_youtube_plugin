@@ -1,278 +1,944 @@
 {
-  "preferredCaptionLanguageLabel": {"message": "優先する字幕原文の言語"},
-  "preferredCaptionLanguageHint": {"message": "音声言語、指定言語、最初の字幕トラックの順で選択します。候補の選択や en、ja、ar などのコード入力が可能です。要約・翻訳の言語とは別の設定です。"},
-  "errorYoutubeRateLimited": {"message": "YouTube が字幕リクエストを制限しています。約 $1 秒待ってから再試行してください。"},
-  "extensionName": { "message": "YouTube AI 要約・翻訳" },
-  "extensionDescription": { "message": "好みの AI で YouTube 動画を要約し、字幕翻訳と二言語字幕を利用できます" },
-  "popupSubtitle": { "message": "動画を要約し、字幕を翻訳" },
-  "settingsTabsAria": { "message": "設定カテゴリー" },
-  "generalTab": { "message": "一般" },
-  "subtitlesTab": { "message": "字幕" },
-  "aiControlsTab": { "message": "AI 制御" },
-  "aiModelsTab": { "message": "AI モデル" },
-  "aiControlsTitle": { "message": "AI 制御" },
-  "aiControlsHint": { "message": "カスタム指示で専門用語を統一し、字幕翻訳のコンテキスト量を調整します。" },
-  "customPromptLabel": { "message": "カスタム指示" },
-  "customPromptHint": { "message": "一度に 1 件を有効にし、新しく生成する字幕翻訳、要約、要約翻訳に適用します。" },
-  "customPromptNone": { "message": "カスタム指示を使用しない" },
-  "newPrompt": { "message": "新規" },
-  "editPrompt": { "message": "編集" },
-  "deletePrompt": { "message": "削除" },
-  "promptNameLabel": { "message": "プリセット名" },
-  "promptNamePlaceholder": { "message": "例：ゲーム公式用語" },
-  "promptInstructionLabel": { "message": "指示内容" },
-  "promptInstructionPlaceholder": { "message": "例：キャラクター名とアイテム名は公式日本語名を使用する。" },
-  "cancel": { "message": "キャンセル" },
-  "savePrompt": { "message": "指示を保存" },
-  "promptSaved": { "message": "指示を保存して有効にしました" },
-  "promptDeleted": { "message": "指示を削除しました" },
-  "deletePromptConfirm": { "message": "指示「$NAME$」を削除しますか？", "placeholders": { "name": { "content": "$1" } } },
-  "promptNameRequired": { "message": "プリセット名を入力してください。" },
-  "promptNameTooLong": { "message": "プリセット名は 30 文字以内で入力してください。" },
-  "promptNameDuplicate": { "message": "同じ名前の指示がすでにあります。" },
-  "promptInstructionRequired": { "message": "指示内容を入力してください。" },
-  "promptInstructionTooLong": { "message": "指示は 500 文字以内で入力してください。" },
-  "promptProfileLimit": { "message": "指示は最大 10 件保存できます。" },
-  "translationChunkLabel": { "message": "字幕翻訳チャンク" },
-  "translationChunkFast": { "message": "高速 · 30 秒 / 2,000 文字" },
-  "translationChunkBalanced": { "message": "バランス · 60 秒 / 4,000 文字" },
-  "translationChunkContext": { "message": "長いコンテキスト · 120 秒 / 8,000 文字" },
-  "translationChunkFastHint": { "message": "最初の翻訳を速く表示しますが、コンテキストが短くリクエスト数が増えます。" },
-  "translationChunkBalancedHint": { "message": "応答速度、コンテキスト、リクエスト数のバランスが取れた推奨設定です。" },
-  "translationChunkContextHint": { "message": "専門分野のコンテキストを増やしてリクエスト数を減らしますが、各バッチは遅くなります。" },
-  "customPromptCacheTitle": { "message": "既存の結果は自動更新されません" },
-  "customPromptCacheHint": { "message": "指示やチャンクを変更した後は、再翻訳または再要約を実行してください。" },
-  "promptSyncHint": { "message": "指示は Chrome で同期され、保存をクリックしたときだけ書き込まれます。" },
-  "generalSettingsTitle": { "message": "一般設定" },
-  "generalSettingsHint": { "message": "設定ポップアップの表示言語と、AI 要約・字幕翻訳の言語を選択します。" },
-  "subtitleSettingsTitle": { "message": "プレーヤー字幕" },
-  "subtitleSettingsHint": { "message": "プレーヤーに表示する原文と翻訳字幕を設定します。" },
-  "subtitlePreviewAria": { "message": "二言語字幕スタイルのプレビュー" },
-  "subtitlePreviewLabel": { "message": "ライブプレビュー" },
-  "subtitlePreviewSource": { "message": "Every idea starts with a question." },
-  "subtitlePreviewTranslation": { "message": "すべてのアイデアは疑問から始まります。" },
-  "sourceSubtitleStyle": { "message": "原文のスタイル" },
-  "translationSubtitleStyle": { "message": "翻訳のスタイル" },
-  "fontSizeLabel": { "message": "文字サイズ" },
-  "textColorLabel": { "message": "文字色" },
-  "subtitlePositionTitle": { "message": "字幕の位置" },
-  "subtitlePositionPresetLabel": { "message": "位置プリセット" },
-  "subtitlePositionBottom": { "message": "下中央" },
-  "subtitlePositionRaised": { "message": "下部から少し上" },
-  "subtitlePositionCenter": { "message": "中央" },
-  "subtitlePositionTop": { "message": "上中央" },
-  "subtitlePositionCustom": { "message": "カスタム" },
-  "subtitlePositionHorizontal": { "message": "水平位置（左 → 右）" },
-  "subtitlePositionVertical": { "message": "垂直位置（上 → 下）" },
-  "subtitleBackgroundStyle": { "message": "背景ボックス" },
-  "backgroundOpacityLabel": { "message": "背景の不透明度" },
-  "subtitleMaxWidthLabel": { "message": "字幕の最大幅" },
-  "aiSettingsTitle": { "message": "AI モデル" },
-  "aiSettingsHint": { "message": "モデルを選択し、プロバイダーの API Key を保存します。" },
-  "setupRequiredBadge": { "message": "設定が必要" },
-  "setupGuideTitle": { "message": "3 ステップで利用を開始" },
-  "setupStepChoose": { "message": "AI プロバイダーとモデルを選択" },
-  "setupStepGetKey": { "message": "プロバイダーのコンソールで API Key を作成" },
-  "setupStepPaste": { "message": "Key を貼り付けて保存" },
-  "setupCompleteTitle": { "message": "設定完了" },
-  "setupCompleteHint": { "message": "字幕付きの YouTube 動画を開いて要約や翻訳を利用できます。" },
-  "aiTabNeedsSetup": { "message": "AI モデル、API Key の設定が必要" },
-  "apiKeyStateMissing": { "message": "未設定" },
-  "apiKeyStateSaved": { "message": "このデバイスに保存済み" },
-  "apiKeyStateModified": { "message": "未保存の変更あり" },
-  "openProviderApiKeyPage": { "message": "$PROVIDER$ の API Key を取得 ↗", "placeholders": { "provider": { "content": "$1" } } },
-  "apiKeyStorageHint": { "message": "Key はこのデバイスのみに保存され、Chrome では同期されません。" },
-  "apiUsageBillingHint": { "message": "設定するプロバイダーは 1 社だけで構いません。API の利用料金は各社から請求されます。" },
-  "apiKeyRequiredInline": { "message": "先に API Key を貼り付けてください。" },
-  "saveApiKey": { "message": "API Key を保存" },
-  "updateApiKey": { "message": "API Key を更新" },
-  "apiKeySaved": { "message": "API Key を保存しました" },
-  "autoSaveHint": { "message": "変更は自動的に保存されます" },
-  "providerLabel": { "message": "AI プロバイダー" },
-  "modelLabel": { "message": "モデル" },
-  "uiLanguageLabel": { "message": "表示言語" },
-  "uiLanguageHint": { "message": "拡張機能全体の表示に使用され、要約や字幕翻訳の言語には影響しません" },
-  "outputLanguageLabel": { "message": "要約・翻訳の言語" },
-  "outputLanguageHint": { "message": "AI 要約と字幕翻訳の両方に使用されます" },
-  "learningModeLabel": { "message": "学習モード" },
-  "learningModeHint": { "message": "字幕にカーソルを重ねたときだけ翻訳を表示。「翻訳のみ表示」が有効な場合は使用できません" },
-  "translationOnlyLabel": { "message": "翻訳のみ表示" },
-  "translationOnlyHint": { "message": "原文を隠して翻訳を常に表示します" },
-  "bilingualDefaultLabel": { "message": "プレーヤー字幕を既定で有効化" },
-  "bilingualDefaultHint": { "message": "プレーヤーで動画ごとに一時変更できます" },
-  "paramSizeLabel": { "message": "パラメータ規模" },
-  "contextWindowLabel": { "message": "コンテキストウィンドウ" },
-  "descriptionLabel": { "message": "説明" },
-  "showKey": { "message": "表示" },
-  "hideKey": { "message": "非表示" },
-  "toggleKeyTitle": { "message": "表示／非表示" },
-  "getApiKey": { "message": "API Key を取得" },
-  "saveSettings": { "message": "設定を保存" },
-  "saveAiSettings": { "message": "AI 設定を保存" },
-  "aiSettingsSaved": { "message": "AI 設定を保存しました" },
-  "settingsSaved": { "message": "設定を保存しました" },
-  "saveFailed": { "message": "設定を保存できませんでした" },
-  "dataDisclosure": { "message": "要約または翻訳を実行すると、動画の字幕と API Key が選択した AI プロバイダーへ直接送信されます。開発者がこれらのデータを受け取ることはありません。" },
-  "privacyPolicy": { "message": "プライバシーポリシー" },
-  "clearAllApiKeys": { "message": "このデバイスのすべての API Key を削除" },
-  "clearAllApiKeysConfirm": { "message": "このデバイスに保存されたすべての API Key を削除しますか？" },
-  "allApiKeysCleared": { "message": "すべての API Key を削除しました" },
-  "clearApiKeysFailed": { "message": "API Key の削除に失敗しました" },
-  "popupFooter": { "message": "YouTube 動画を開き、プレーヤーの「AI 要約・翻訳」をクリックしてください" },
-
-  "openAiTools": { "message": "AI 要約・翻訳" },
-  "aiSummary": { "message": "AI 要約" },
-  "resetWidthTitle": { "message": "幅を初期値に戻す" },
-  "closeTitle": { "message": "閉じる" },
-  "rawTranscript": { "message": "字幕原文" },
-  "askVideo": { "message": "質問" },
-  "askPlaceholder": { "message": "この動画について質問…（Enter で送信、Shift+Enter で改行）" },
-  "askSend": { "message": "送信" },
-  "askNewChat": { "message": "新しい会話" },
-  "askEmptyHint": { "message": "動画の内容、主張の根拠、話題が出てくる場所などを質問できます。回答は字幕に基づき、該当箇所へジャンプできるタイムスタンプ付きです。" },
-  "askCondensedNotice": { "message": "動画が長いため、回答は要約した字幕ノートに基づきます。細部が欠けている場合があります。" },
-  "askPreparing": { "message": "字幕を読み込んでいます…" },
-  "askStopped": { "message": "停止しました。" },
-  "bilingualSubtitles": { "message": "二言語字幕" },
-  "enableBilingualSubtitles": { "message": "二言語字幕を有効にする" },
-  "disableBilingualSubtitles": { "message": "二言語字幕を無効にする" },
-  "bilingualTranslating": { "message": "現在の字幕を翻訳中…" },
-  "bilingualRetry": { "message": "再試行" },
-  "bilingualSetupRequired": { "message": "先に拡張機能で API Key を設定してください" },
-  "aiSetupRequiredPanel": { "message": "$PROVIDER$ API Key が設定されていません。元の字幕は引き続き表示できます。要約や翻訳を使うには、ブラウザのツールバーで「!」付きの拡張機能アイコンをクリックして設定してください。", "placeholders": { "provider": { "content": "$1" } } },
-  "actionSetupRequired": { "message": "$PROVIDER$ API Key の設定が必要です", "placeholders": { "provider": { "content": "$1" } } },
-  "timestamp": { "message": "タイムスタンプ" },
-  "copy": { "message": "コピー" },
-  "captionLanguageAria": { "message": "字幕言語" },
-  "sourceView": { "message": "原文" },
-  "translationView": { "message": "翻訳" },
-  "translateSection": { "message": "この区間を翻訳" },
-  "retranslateSection": { "message": "この区間を再翻訳" },
-  "translateAll": { "message": "全文を翻訳" },
-  "retranslateAll": { "message": "全文を再翻訳" },
-  "starting": { "message": "起動中…" },
-  "aiThinking": { "message": "AI が考えています…" },
-  "copied": { "message": "クリップボードにコピーしました" },
-  "elapsedSeconds": { "message": "経過 $SECONDS$ 秒", "placeholders": { "seconds": { "content": "$1" } } },
-  "summarizeAgain": { "message": "もう一度要約" },
-  "loadEarlierCaptions": { "message": "上にスクロールして前の字幕を読み込む" },
-  "loadLaterCaptions": { "message": "下にスクロールして後の字幕を読み込む" },
-  "sectionRange": { "message": "区間 $CURRENT$／$TOTAL$ · $START$–$END$", "placeholders": { "current": { "content": "$1" }, "total": { "content": "$2" }, "start": { "content": "$3" }, "end": { "content": "$4" } } },
-  "sectionNotTranslated": { "message": "この区間は未翻訳です。「この区間を翻訳」をクリックしてください" },
-  "cacheJustNow": { "message": "たった今" },
-  "cacheMinutesAgo": { "message": "$COUNT$ 分前", "placeholders": { "count": { "content": "$1" } } },
-  "cacheHoursAgo": { "message": "$COUNT$ 時間前", "placeholders": { "count": { "content": "$1" } } },
-  "cacheDaysAgo": { "message": "$COUNT$ 日前", "placeholders": { "count": { "content": "$1" } } },
-  "cacheMonthsAgo": { "message": "$COUNT$ か月前", "placeholders": { "count": { "content": "$1" } } },
-  "cachedAt": { "message": "$AGE$ にキャッシュ", "placeholders": { "age": { "content": "$1" } } },
-  "translationAllAlreadyDone": { "message": "全文の翻訳は完了しています" },
-  "translationSectionAlreadyDone": { "message": "この区間は翻訳済みです" },
-  "translatingAllProgress": { "message": "全文を翻訳中 $COMPLETED$／$TOTAL$", "placeholders": { "completed": { "content": "$1" }, "total": { "content": "$2" } } },
-  "translatingSectionProgress": { "message": "区間 $CURRENT$／$TOTAL$ を翻訳中", "placeholders": { "current": { "content": "$1" }, "total": { "content": "$2" } } },
-  "repairingSectionFormat": { "message": "区間 $CURRENT$ の出力形式を修正中", "placeholders": { "current": { "content": "$1" } } },
-  "clearTranslationCache": {"message": "この動画の字幕・翻訳キャッシュを削除"},
-  "clearTranslationCacheTitle": {"message": "字幕原文と保存済み翻訳を削除し、字幕を再取得します。二言語字幕は再翻訳されます。AI 要約は削除しません。"},
-  "clearingTranslationCache": {"message": "字幕・翻訳キャッシュを削除中…"},
-  "translationCacheCleared": {"message": "字幕・翻訳キャッシュを削除しました。"},
-  "translationCacheClearFailed": {"message": "字幕・翻訳キャッシュを削除できませんでした。もう一度お試しください。"},
-  "translationCacheWriteFailed": { "message": "翻訳は完了しましたが、ローカルに保存できませんでした" },
-  "translationAllDone": { "message": "全文の翻訳が完了しました" },
-  "translationSectionDone": { "message": "区間の翻訳が完了しました" },
-  "translationFailed": { "message": "字幕の翻訳に失敗しました。後でもう一度お試しください" },
-  "translationStopped": { "message": "翻訳を停止しました：$ERROR$", "placeholders": { "error": { "content": "$1" } } },
-  "fetchingTranscript": { "message": "字幕を取得中…" },
-  "generatingSummary": { "message": "AI が要約を生成中…" },
-  "translateSummaryTo": { "message": "$LANGUAGE$に翻訳", "placeholders": { "language": { "content": "$1" } } },
-  "translatingSummaryTo": { "message": "$LANGUAGE$に翻訳中…", "placeholders": { "language": { "content": "$1" } } },
-  "summaryTranslationFailed": { "message": "要約の翻訳に失敗したため、元の要約を保持しました" },
-  "summaryCacheUnavailable": { "message": "ローカルキャッシュを利用できないため、今回の結果は保存されない可能性があります" },
-  "unknownTitle": { "message": "タイトル不明" },
-
-  "errorUnexpected": { "message": "問題が発生しました。後でもう一度お試しください" },
-  "errorEmptyTranscript": { "message": "有効な字幕が見つかりません。認識可能な字幕がある動画か確認してください" },
-  "errorYoutubeCaptionLoad": { "message": "字幕を読み込めませんでした。ページを再読み込みしてお試しください" },
-  "errorYoutubeCaptionUnavailable": { "message": "利用できる字幕がありません。プレーヤーの CC ボタンで字幕を有効にしてください" },
-  "errorCaptionPlayerNotReady": { "message": "プレーヤーの準備ができていません。しばらくしてから再試行してください" },
-  "errorCaptionLoadTimeout": { "message": "字幕の読み込みがタイムアウトしました。もう一度お試しください" },
-  "errorCaptionChangedDuringLoad": { "message": "読み込み中に字幕設定が変更されました。選択はそのまま保持されています。もう一度お試しください" },
-  "errorPageNotReady": { "message": "ページの読み込みが完了していません。再読み込みしてお試しください" },
-  "errorCaptionService": { "message": "字幕サービスを一時的に利用できません。別の方法を試しています…" },
-  "errorNoCaptions": { "message": "この動画には字幕がありません" },
-  "errorNoPreferredYoutubeCaptions": { "message": "この動画には中国語、英語、日本語の字幕がありません" },
-  "errorNotYoutubeVideo": { "message": "YouTube の動画ページで使用してください" },
-  "errorContentFiltered": { "message": "コンテンツが安全フィルターによってブロックされました" },
-  "errorApiKeyRequiredForProvider": { "message": "拡張機能のポップアップで $PROVIDER$ API Key を設定してください", "placeholders": { "provider": { "content": "$1" } } },
-  "errorApiKeyRequired": { "message": "拡張機能のポップアップで API Key を設定してください" },
-  "errorApiRejected": { "message": "API がリクエストを拒否しました（$STATUS$）", "placeholders": { "status": { "content": "$1" } } },
-  "errorApiKeyInvalid": { "message": "API Key が無効か、このモデルへのアクセス権がありません（$STATUS$）。拡張機能の設定で確認してください", "placeholders": { "status": { "content": "$1" } } },
-  "errorApiInsufficientBalance": { "message": "AI プロバイダーのアカウント残高またはクォータが不足しています。プロバイダーのコンソールでチャージまたは使用量を確認してください" },
-  "errorApiRateLimited": { "message": "リクエストが多すぎるため、AI プロバイダーに制限されています。しばらくしてからお試しください" },
-  "errorApiContextTooLong": { "message": "内容が選択中のモデルのコンテキスト長を超えています。コンテキストウィンドウが大きいモデルを選択してください" },
-  "errorApiModelNotFound": { "message": "プロバイダーが選択中のモデルを見つけられません。提供終了またはアカウントで利用できない可能性があります。設定で別のモデルを選択してください" },
-  "errorAiUnavailable": { "message": "AI サービスを一時的に利用できません。後でもう一度お試しください" },
-  "errorUnreadableStream": { "message": "応答ストリームを読み取れません" },
-  "errorFirstResponseTimeout": { "message": "AI の初回応答がタイムアウトしました。後でもう一度お試しください" },
-  "errorStreamStalled": { "message": "AI の応答ストリームが停止しました。後でもう一度お試しください" },
-  "errorStreamFailed": { "message": "ストリーミングリクエストに失敗しました" },
-  "errorNetworkRequestFailed": { "message": "自動再試行後もネットワークリクエストに失敗しました" },
-  "errorTranscriptTooLong": { "message": "この字幕は選択中のモデルには長すぎ、処理すると API リクエストが過剰になります。コンテキストウィンドウが大きいモデルを選択してください" },
-  "errorTranslationEmpty": { "message": "AI が空の翻訳を返しました" },
-  "errorTranslationIncomplete": { "message": "AI の字幕応答が不完全か、元の字幕をすべて網羅していません" },
-  "errorTranslationInvalidLine": { "message": "AI が解析できない字幕行を返しました" },
-  "errorTranslationInvalidLineFields": { "message": "AI が返した字幕行のフィールドが不正です" },
-  "errorTranslationTimestampRange": { "message": "AI が無効または対象範囲外の字幕タイムスタンプを返しました" },
-  "errorTranslationTimestampOrder": { "message": "AI が字幕タイムスタンプを誤った順序で返しました" },
-  "errorTranslationAfterComplete": { "message": "AI が完了マーカーの後に内容を返しました" },
-  "errorTranslationAttemptLimit": { "message": "字幕翻訳の再試行回数が上限に達しました" },
-  "errorTranslationValidation": { "message": "字幕翻訳の形式検証に失敗しました" },
-
-  "modelDescDeepseekV4Flash": { "message": "高速で低コストな V4.1 Flash。日常利用におすすめ" },
-  "modelDescDeepseekV4": { "message": "より強力な推論で複雑な内容に最適" },
-  "modelDescGpt61Sol": { "message": "性能と価格のバランスに優れ、推論は常に有効" },
-  "modelDescGpt6Luna": { "message": "低コスト・高スループットで要約と字幕翻訳に最適" },
-  "modelDescGpt6Astra": { "message": "OpenAI の最高性能で詳細分析に最適。料金は高め" },
-  "modelDescClaudeSonnet": { "message": "速度と知能のバランスに優れた動画要約" },
-  "modelDescClaudeOpus": { "message": "複雑な内容や長い動画向けの深い推論" },
-  "modelDescClaudeHaiku": { "message": "高速で低コストな字幕翻訳。長い入力は段階別料金" },
-  "modelDescClaudeFable": { "message": "難しい分析向けの高度な推論。料金は高め" },
-  "modelDescGemini38Flash": { "message": "1M コンテキストを備えた効率的な Flash モデル" },
-  "modelDescGemini31Pro": { "message": "複雑な分析向けの Pro プレビュー。入力が200Kトークンを超えると料金が上がります" },
-  "modelDescKimiK3": { "message": "1M コンテキストのフラッグシップ。推論は常に有効" },
-  "modelDescQwenMax": { "message": "複雑な内容の深い理解に適したフラッグシップ" },
-  "modelDescQwenPlus": { "message": "1M コンテキストを備えた高コスト性能モデル" },
-  "modelDescQwenFlash": { "message": "高速で低コスト。要約と字幕翻訳に最適" },
-  "modelDescGlm53": { "message": "1M コンテキストのフラッグシップ推論モデル" },
-  "modelDescGlm53Flash": { "message": "1M コンテキストの低コスト推論モデル" },
-  "modelDescGlm53FlashX": { "message": "1M コンテキストの高速推論モデル" },
-  "modelDescGrok4": { "message": "500K コンテキストを備えた多言語推論モデル" },
-  "onboardingLabel": {"message": "はじめての使い方"},
-  "onboardingStep": {"message": "$TOTAL$ ステップ中 $CURRENT$", "placeholders": {"current": {"content": "$1"}, "total": {"content": "$2"}}},
-  "onboardingSummaryTitle": {"message": "要約・字幕パネルはここから"},
-  "onboardingSummaryBody": {"message": "プレーヤー右上の強調されたボタンでパネルを開きます。「AI 要約」で要点を確認し、「元の字幕」で字幕を読み、タイムスタンプから動画の該当箇所へ移動できます。"},
-  "onboardingSubtitleTitle": {"message": "二か国語字幕の切り替えはこちら"},
-  "onboardingSubtitleBody": {"message": "YouTube の CC ボタン横にある強調された翻訳ボタンで、この動画の二か国語字幕を切り替えます。API キーを保存すると原文と訳文を表示できます。言語や字幕の見た目は拡張機能の設定で変更できます。"},
-  "onboardingKeyTitle": {"message": "API キーとは？"},
-  "apiKeyExplanation": {"message": "API キーは AI サービスが発行する専用のアクセスキーです。この拡張機能が AI に動画の要約や翻訳を依頼するために使います。"},
-  "apiKeyMembershipHint": {"message": "ログインパスワードや ChatGPT などのチャットサービスの有料プランとは別のものです。API の料金は通常別途発生します。残高や使用量はサービスの管理画面で確認してください。"},
-  "onboardingKeyReady": {"message": "API キーは保存済みです。AI 要約や字幕翻訳を利用できます。"},
-  "onboardingOpenPanel": {"message": "パネルを開いてみる"},
-  "onboardingNext": {"message": "次へ"},
-  "onboardingBack": {"message": "戻る"},
-  "onboardingSkip": {"message": "スキップ"},
-  "onboardingLater": {"message": "あとで設定"},
-  "onboardingSetup": {"message": "API キーを設定"},
-  "onboardingDone": {"message": "使い始める"},
-  "onboardingSetupFallback": {"message": "ブラウザーのツールバーで拡張機能のアイコンをクリックし、「AI モデル」で API キーを保存してください。"},
-  "onboardingReplay": {"message": "使い方ガイドをもう一度見る"},
-  "onboardingReplayHint": {"message": "YouTube の動画を開いてから、もう一度このボタンをクリックしてください。"},
-  "onboardingOpenYouTube": {"message": "YouTube を開く ↗"},
-  "testBuild": {"message": "テスト版"},
-  "errorTranslationValidationReason": {"message": "字幕翻訳の検証に失敗しました：$1。この区間を再試行してください。"},
-  "captionValidationFormat": {"message": "モデルの応答形式が正しくありません"},
-  "captionValidationSource": {"message": "原文が変更または省略されました"},
-  "captionValidationTiming": {"message": "区切り位置に信頼できる時刻情報がありません"},
-  "captionValidationLength": {"message": "字幕がまだ長すぎます"},
-  "captionValidationUploaded": {"message": "アップロード字幕の区切りが変更されました"},
-  "exportCaptionDiagnostics": { "message": "字幕診断をエクスポート" },
-  "captionDiagnosticsTitle": { "message": "ローカルのテスト診断：元の字幕とモデルの応答を含み、API キーは含みません。" }
+  "preferredCaptionLanguageLabel": {
+    "message": "優先する字幕原文の言語"
+  },
+  "preferredCaptionLanguageHint": {
+    "message": "音声言語、指定言語、最初の字幕トラックの順で選択します。候補の選択や en、ja、ar などのコード入力が可能です。要約・翻訳の言語とは別の設定です。"
+  },
+  "errorYoutubeRateLimited": {
+    "message": "YouTube が字幕リクエストを制限しています。約 $1 秒待ってから再試行してください。"
+  },
+  "extensionName": {
+    "message": "YouTube AI Summary (Custom Prompt)"
+  },
+  "extensionDescription": {
+    "message": "好みの AI で YouTube 動画を要約し、字幕翻訳と二言語字幕を利用できます"
+  },
+  "popupSubtitle": {
+    "message": "動画を要約し、字幕を翻訳"
+  },
+  "settingsTabsAria": {
+    "message": "設定カテゴリー"
+  },
+  "generalTab": {
+    "message": "一般"
+  },
+  "subtitlesTab": {
+    "message": "字幕"
+  },
+  "aiControlsTab": {
+    "message": "AI 制御"
+  },
+  "aiModelsTab": {
+    "message": "AI モデル"
+  },
+  "aiControlsTitle": {
+    "message": "AI 制御"
+  },
+  "aiControlsHint": {
+    "message": "カスタム指示で専門用語を統一し、字幕翻訳のコンテキスト量を調整します。"
+  },
+  "customPromptLabel": {
+    "message": "カスタム指示"
+  },
+  "customPromptHint": {
+    "message": "一度に 1 件を有効にし、新しく生成する字幕翻訳、要約、要約翻訳に適用します。"
+  },
+  "customPromptNone": {
+    "message": "カスタム指示を使用しない"
+  },
+  "newPrompt": {
+    "message": "新規"
+  },
+  "editPrompt": {
+    "message": "編集"
+  },
+  "deletePrompt": {
+    "message": "削除"
+  },
+  "promptNameLabel": {
+    "message": "プリセット名"
+  },
+  "promptNamePlaceholder": {
+    "message": "例：ゲーム公式用語"
+  },
+  "promptInstructionLabel": {
+    "message": "指示内容"
+  },
+  "promptInstructionPlaceholder": {
+    "message": "例：キャラクター名とアイテム名は公式日本語名を使用する。"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "savePrompt": {
+    "message": "指示を保存"
+  },
+  "promptSaved": {
+    "message": "指示を保存して有効にしました"
+  },
+  "promptDeleted": {
+    "message": "指示を削除しました"
+  },
+  "deletePromptConfirm": {
+    "message": "指示「$NAME$」を削除しますか？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "promptNameRequired": {
+    "message": "プリセット名を入力してください。"
+  },
+  "promptNameTooLong": {
+    "message": "プリセット名は 30 文字以内で入力してください。"
+  },
+  "promptNameDuplicate": {
+    "message": "同じ名前の指示がすでにあります。"
+  },
+  "promptInstructionRequired": {
+    "message": "指示内容を入力してください。"
+  },
+  "promptInstructionTooLong": {
+    "message": "指示は 500 文字以内で入力してください。"
+  },
+  "promptProfileLimit": {
+    "message": "指示は最大 10 件保存できます。"
+  },
+  "translationChunkLabel": {
+    "message": "字幕翻訳チャンク"
+  },
+  "translationChunkFast": {
+    "message": "高速 · 30 秒 / 2,000 文字"
+  },
+  "translationChunkBalanced": {
+    "message": "バランス · 60 秒 / 4,000 文字"
+  },
+  "translationChunkContext": {
+    "message": "長いコンテキスト · 120 秒 / 8,000 文字"
+  },
+  "translationChunkFastHint": {
+    "message": "最初の翻訳を速く表示しますが、コンテキストが短くリクエスト数が増えます。"
+  },
+  "translationChunkBalancedHint": {
+    "message": "応答速度、コンテキスト、リクエスト数のバランスが取れた推奨設定です。"
+  },
+  "translationChunkContextHint": {
+    "message": "専門分野のコンテキストを増やしてリクエスト数を減らしますが、各バッチは遅くなります。"
+  },
+  "customPromptCacheTitle": {
+    "message": "既存の結果は自動更新されません"
+  },
+  "customPromptCacheHint": {
+    "message": "指示やチャンクを変更した後は、再翻訳または再要約を実行してください。"
+  },
+  "promptSyncHint": {
+    "message": "指示は Chrome で同期され、保存をクリックしたときだけ書き込まれます。"
+  },
+  "generalSettingsTitle": {
+    "message": "一般設定"
+  },
+  "generalSettingsHint": {
+    "message": "設定ポップアップの表示言語と、AI 要約・字幕翻訳の言語を選択します。"
+  },
+  "subtitleSettingsTitle": {
+    "message": "プレーヤー字幕"
+  },
+  "subtitleSettingsHint": {
+    "message": "プレーヤーに表示する原文と翻訳字幕を設定します。"
+  },
+  "subtitlePreviewAria": {
+    "message": "二言語字幕スタイルのプレビュー"
+  },
+  "subtitlePreviewLabel": {
+    "message": "ライブプレビュー"
+  },
+  "subtitlePreviewSource": {
+    "message": "Every idea starts with a question."
+  },
+  "subtitlePreviewTranslation": {
+    "message": "すべてのアイデアは疑問から始まります。"
+  },
+  "sourceSubtitleStyle": {
+    "message": "原文のスタイル"
+  },
+  "translationSubtitleStyle": {
+    "message": "翻訳のスタイル"
+  },
+  "fontSizeLabel": {
+    "message": "文字サイズ"
+  },
+  "textColorLabel": {
+    "message": "文字色"
+  },
+  "subtitlePositionTitle": {
+    "message": "字幕の位置"
+  },
+  "subtitlePositionPresetLabel": {
+    "message": "位置プリセット"
+  },
+  "subtitlePositionBottom": {
+    "message": "下中央"
+  },
+  "subtitlePositionRaised": {
+    "message": "下部から少し上"
+  },
+  "subtitlePositionCenter": {
+    "message": "中央"
+  },
+  "subtitlePositionTop": {
+    "message": "上中央"
+  },
+  "subtitlePositionCustom": {
+    "message": "カスタム"
+  },
+  "subtitlePositionHorizontal": {
+    "message": "水平位置（左 → 右）"
+  },
+  "subtitlePositionVertical": {
+    "message": "垂直位置（上 → 下）"
+  },
+  "subtitleBackgroundStyle": {
+    "message": "背景ボックス"
+  },
+  "backgroundOpacityLabel": {
+    "message": "背景の不透明度"
+  },
+  "subtitleMaxWidthLabel": {
+    "message": "字幕の最大幅"
+  },
+  "aiSettingsTitle": {
+    "message": "AI モデル"
+  },
+  "aiSettingsHint": {
+    "message": "モデルを選択し、プロバイダーの API Key を保存します。"
+  },
+  "setupRequiredBadge": {
+    "message": "設定が必要"
+  },
+  "setupGuideTitle": {
+    "message": "3 ステップで利用を開始"
+  },
+  "setupStepChoose": {
+    "message": "AI プロバイダーとモデルを選択"
+  },
+  "setupStepGetKey": {
+    "message": "プロバイダーのコンソールで API Key を作成"
+  },
+  "setupStepPaste": {
+    "message": "Key を貼り付けて保存"
+  },
+  "setupCompleteTitle": {
+    "message": "設定完了"
+  },
+  "setupCompleteHint": {
+    "message": "字幕付きの YouTube 動画を開いて要約や翻訳を利用できます。"
+  },
+  "aiTabNeedsSetup": {
+    "message": "AI モデル、API Key の設定が必要"
+  },
+  "apiKeyStateMissing": {
+    "message": "未設定"
+  },
+  "apiKeyStateSaved": {
+    "message": "このデバイスに保存済み"
+  },
+  "apiKeyStateModified": {
+    "message": "未保存の変更あり"
+  },
+  "openProviderApiKeyPage": {
+    "message": "$PROVIDER$ の API Key を取得 ↗",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiKeyStorageHint": {
+    "message": "Key はこのデバイスのみに保存され、Chrome では同期されません。"
+  },
+  "apiUsageBillingHint": {
+    "message": "設定するプロバイダーは 1 社だけで構いません。API の利用料金は各社から請求されます。"
+  },
+  "apiKeyRequiredInline": {
+    "message": "先に API Key を貼り付けてください。"
+  },
+  "saveApiKey": {
+    "message": "API Key を保存"
+  },
+  "updateApiKey": {
+    "message": "API Key を更新"
+  },
+  "apiKeySaved": {
+    "message": "API Key を保存しました"
+  },
+  "autoSaveHint": {
+    "message": "変更は自動的に保存されます"
+  },
+  "providerLabel": {
+    "message": "AI プロバイダー"
+  },
+  "modelLabel": {
+    "message": "モデル"
+  },
+  "uiLanguageLabel": {
+    "message": "表示言語"
+  },
+  "uiLanguageHint": {
+    "message": "拡張機能全体の表示に使用され、要約や字幕翻訳の言語には影響しません"
+  },
+  "outputLanguageLabel": {
+    "message": "要約・翻訳の言語"
+  },
+  "outputLanguageHint": {
+    "message": "AI 要約と字幕翻訳の両方に使用されます"
+  },
+  "learningModeLabel": {
+    "message": "学習モード"
+  },
+  "learningModeHint": {
+    "message": "字幕にカーソルを重ねたときだけ翻訳を表示。「翻訳のみ表示」が有効な場合は使用できません"
+  },
+  "translationOnlyLabel": {
+    "message": "翻訳のみ表示"
+  },
+  "translationOnlyHint": {
+    "message": "原文を隠して翻訳を常に表示します"
+  },
+  "bilingualDefaultLabel": {
+    "message": "プレーヤー字幕を既定で有効化"
+  },
+  "bilingualDefaultHint": {
+    "message": "プレーヤーで動画ごとに一時変更できます"
+  },
+  "paramSizeLabel": {
+    "message": "パラメータ規模"
+  },
+  "contextWindowLabel": {
+    "message": "コンテキストウィンドウ"
+  },
+  "descriptionLabel": {
+    "message": "説明"
+  },
+  "showKey": {
+    "message": "表示"
+  },
+  "hideKey": {
+    "message": "非表示"
+  },
+  "toggleKeyTitle": {
+    "message": "表示／非表示"
+  },
+  "getApiKey": {
+    "message": "API Key を取得"
+  },
+  "saveSettings": {
+    "message": "設定を保存"
+  },
+  "saveAiSettings": {
+    "message": "AI 設定を保存"
+  },
+  "aiSettingsSaved": {
+    "message": "AI 設定を保存しました"
+  },
+  "settingsSaved": {
+    "message": "設定を保存しました"
+  },
+  "saveFailed": {
+    "message": "設定を保存できませんでした"
+  },
+  "dataDisclosure": {
+    "message": "要約または翻訳を実行すると、動画の字幕と API Key が選択した AI プロバイダーへ直接送信されます。開発者がこれらのデータを受け取ることはありません。"
+  },
+  "privacyPolicy": {
+    "message": "プライバシーポリシー"
+  },
+  "clearAllApiKeys": {
+    "message": "このデバイスのすべての API Key を削除"
+  },
+  "clearAllApiKeysConfirm": {
+    "message": "このデバイスに保存されたすべての API Key を削除しますか？"
+  },
+  "allApiKeysCleared": {
+    "message": "すべての API Key を削除しました"
+  },
+  "clearApiKeysFailed": {
+    "message": "API Key の削除に失敗しました"
+  },
+  "popupFooter": {
+    "message": "YouTube 動画を開き、プレーヤーの「AI 要約・翻訳」をクリックしてください"
+  },
+  "openAiTools": {
+    "message": "AI 要約・翻訳"
+  },
+  "aiSummary": {
+    "message": "AI 要約"
+  },
+  "resetWidthTitle": {
+    "message": "幅を初期値に戻す"
+  },
+  "closeTitle": {
+    "message": "閉じる"
+  },
+  "rawTranscript": {
+    "message": "字幕原文"
+  },
+  "askVideo": {
+    "message": "質問"
+  },
+  "askPlaceholder": {
+    "message": "この動画について質問…（Enter で送信、Shift+Enter で改行）"
+  },
+  "askSend": {
+    "message": "送信"
+  },
+  "askNewChat": {
+    "message": "新しい会話"
+  },
+  "askEmptyHint": {
+    "message": "動画の内容、主張の根拠、話題が出てくる場所などを質問できます。回答は字幕に基づき、該当箇所へジャンプできるタイムスタンプ付きです。"
+  },
+  "askCondensedNotice": {
+    "message": "動画が長いため、回答は要約した字幕ノートに基づきます。細部が欠けている場合があります。"
+  },
+  "askPreparing": {
+    "message": "字幕を読み込んでいます…"
+  },
+  "askStopped": {
+    "message": "停止しました。"
+  },
+  "bilingualSubtitles": {
+    "message": "二言語字幕"
+  },
+  "enableBilingualSubtitles": {
+    "message": "二言語字幕を有効にする"
+  },
+  "disableBilingualSubtitles": {
+    "message": "二言語字幕を無効にする"
+  },
+  "bilingualTranslating": {
+    "message": "現在の字幕を翻訳中…"
+  },
+  "bilingualRetry": {
+    "message": "再試行"
+  },
+  "bilingualSetupRequired": {
+    "message": "先に拡張機能で API Key を設定してください"
+  },
+  "aiSetupRequiredPanel": {
+    "message": "$PROVIDER$ API Key が設定されていません。元の字幕は引き続き表示できます。要約や翻訳を使うには、ブラウザのツールバーで「!」付きの拡張機能アイコンをクリックして設定してください。",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "actionSetupRequired": {
+    "message": "$PROVIDER$ API Key の設定が必要です",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "timestamp": {
+    "message": "タイムスタンプ"
+  },
+  "copy": {
+    "message": "コピー"
+  },
+  "captionLanguageAria": {
+    "message": "字幕言語"
+  },
+  "sourceView": {
+    "message": "原文"
+  },
+  "translationView": {
+    "message": "翻訳"
+  },
+  "translateSection": {
+    "message": "この区間を翻訳"
+  },
+  "retranslateSection": {
+    "message": "この区間を再翻訳"
+  },
+  "translateAll": {
+    "message": "全文を翻訳"
+  },
+  "retranslateAll": {
+    "message": "全文を再翻訳"
+  },
+  "starting": {
+    "message": "起動中…"
+  },
+  "aiThinking": {
+    "message": "AI が考えています…"
+  },
+  "copied": {
+    "message": "クリップボードにコピーしました"
+  },
+  "elapsedSeconds": {
+    "message": "経過 $SECONDS$ 秒",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "summarizeAgain": {
+    "message": "もう一度要約"
+  },
+  "loadEarlierCaptions": {
+    "message": "上にスクロールして前の字幕を読み込む"
+  },
+  "loadLaterCaptions": {
+    "message": "下にスクロールして後の字幕を読み込む"
+  },
+  "sectionRange": {
+    "message": "区間 $CURRENT$／$TOTAL$ · $START$–$END$",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "start": {
+        "content": "$3"
+      },
+      "end": {
+        "content": "$4"
+      }
+    }
+  },
+  "sectionNotTranslated": {
+    "message": "この区間は未翻訳です。「この区間を翻訳」をクリックしてください"
+  },
+  "cacheJustNow": {
+    "message": "たった今"
+  },
+  "cacheMinutesAgo": {
+    "message": "$COUNT$ 分前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheHoursAgo": {
+    "message": "$COUNT$ 時間前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheDaysAgo": {
+    "message": "$COUNT$ 日前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cacheMonthsAgo": {
+    "message": "$COUNT$ か月前",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cachedAt": {
+    "message": "$AGE$ にキャッシュ",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "translationAllAlreadyDone": {
+    "message": "全文の翻訳は完了しています"
+  },
+  "translationSectionAlreadyDone": {
+    "message": "この区間は翻訳済みです"
+  },
+  "translatingAllProgress": {
+    "message": "全文を翻訳中 $COMPLETED$／$TOTAL$",
+    "placeholders": {
+      "completed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "translatingSectionProgress": {
+    "message": "区間 $CURRENT$／$TOTAL$ を翻訳中",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "repairingSectionFormat": {
+    "message": "区間 $CURRENT$ の出力形式を修正中",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      }
+    }
+  },
+  "clearTranslationCache": {
+    "message": "この動画の字幕・翻訳キャッシュを削除"
+  },
+  "clearTranslationCacheTitle": {
+    "message": "字幕原文と保存済み翻訳を削除し、字幕を再取得します。二言語字幕は再翻訳されます。AI 要約は削除しません。"
+  },
+  "clearingTranslationCache": {
+    "message": "字幕・翻訳キャッシュを削除中…"
+  },
+  "translationCacheCleared": {
+    "message": "字幕・翻訳キャッシュを削除しました。"
+  },
+  "translationCacheClearFailed": {
+    "message": "字幕・翻訳キャッシュを削除できませんでした。もう一度お試しください。"
+  },
+  "translationCacheWriteFailed": {
+    "message": "翻訳は完了しましたが、ローカルに保存できませんでした"
+  },
+  "translationAllDone": {
+    "message": "全文の翻訳が完了しました"
+  },
+  "translationSectionDone": {
+    "message": "区間の翻訳が完了しました"
+  },
+  "translationFailed": {
+    "message": "字幕の翻訳に失敗しました。後でもう一度お試しください"
+  },
+  "translationStopped": {
+    "message": "翻訳を停止しました：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "fetchingTranscript": {
+    "message": "字幕を取得中…"
+  },
+  "generatingSummary": {
+    "message": "AI が要約を生成中…"
+  },
+  "translateSummaryTo": {
+    "message": "$LANGUAGE$に翻訳",
+    "placeholders": {
+      "language": {
+        "content": "$1"
+      }
+    }
+  },
+  "translatingSummaryTo": {
+    "message": "$LANGUAGE$に翻訳中…",
+    "placeholders": {
+      "language": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryTranslationFailed": {
+    "message": "要約の翻訳に失敗したため、元の要約を保持しました"
+  },
+  "summaryCacheUnavailable": {
+    "message": "ローカルキャッシュを利用できないため、今回の結果は保存されない可能性があります"
+  },
+  "unknownTitle": {
+    "message": "タイトル不明"
+  },
+  "errorUnexpected": {
+    "message": "問題が発生しました。後でもう一度お試しください"
+  },
+  "errorEmptyTranscript": {
+    "message": "有効な字幕が見つかりません。認識可能な字幕がある動画か確認してください"
+  },
+  "errorYoutubeCaptionLoad": {
+    "message": "字幕を読み込めませんでした。ページを再読み込みしてお試しください"
+  },
+  "errorYoutubeCaptionUnavailable": {
+    "message": "利用できる字幕がありません。プレーヤーの CC ボタンで字幕を有効にしてください"
+  },
+  "errorCaptionPlayerNotReady": {
+    "message": "プレーヤーの準備ができていません。しばらくしてから再試行してください"
+  },
+  "errorCaptionLoadTimeout": {
+    "message": "字幕の読み込みがタイムアウトしました。もう一度お試しください"
+  },
+  "errorCaptionChangedDuringLoad": {
+    "message": "読み込み中に字幕設定が変更されました。選択はそのまま保持されています。もう一度お試しください"
+  },
+  "errorPageNotReady": {
+    "message": "ページの読み込みが完了していません。再読み込みしてお試しください"
+  },
+  "errorCaptionService": {
+    "message": "字幕サービスを一時的に利用できません。別の方法を試しています…"
+  },
+  "errorNoCaptions": {
+    "message": "この動画には字幕がありません"
+  },
+  "errorNoPreferredYoutubeCaptions": {
+    "message": "この動画には中国語、英語、日本語の字幕がありません"
+  },
+  "errorNotYoutubeVideo": {
+    "message": "YouTube の動画ページで使用してください"
+  },
+  "errorContentFiltered": {
+    "message": "コンテンツが安全フィルターによってブロックされました"
+  },
+  "errorApiKeyRequiredForProvider": {
+    "message": "拡張機能のポップアップで $PROVIDER$ API Key を設定してください",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiKeyRequired": {
+    "message": "拡張機能のポップアップで API Key を設定してください"
+  },
+  "errorApiRejected": {
+    "message": "API がリクエストを拒否しました（$STATUS$）",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiKeyInvalid": {
+    "message": "API Key が無効か、このモデルへのアクセス権がありません（$STATUS$）。拡張機能の設定で確認してください",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorApiInsufficientBalance": {
+    "message": "AI プロバイダーのアカウント残高またはクォータが不足しています。プロバイダーのコンソールでチャージまたは使用量を確認してください"
+  },
+  "errorApiRateLimited": {
+    "message": "リクエストが多すぎるため、AI プロバイダーに制限されています。しばらくしてからお試しください"
+  },
+  "errorApiContextTooLong": {
+    "message": "内容が選択中のモデルのコンテキスト長を超えています。コンテキストウィンドウが大きいモデルを選択してください"
+  },
+  "errorApiModelNotFound": {
+    "message": "プロバイダーが選択中のモデルを見つけられません。提供終了またはアカウントで利用できない可能性があります。設定で別のモデルを選択してください"
+  },
+  "errorAiUnavailable": {
+    "message": "AI サービスを一時的に利用できません。後でもう一度お試しください"
+  },
+  "errorUnreadableStream": {
+    "message": "応答ストリームを読み取れません"
+  },
+  "errorFirstResponseTimeout": {
+    "message": "AI の初回応答がタイムアウトしました。後でもう一度お試しください"
+  },
+  "errorStreamStalled": {
+    "message": "AI の応答ストリームが停止しました。後でもう一度お試しください"
+  },
+  "errorStreamFailed": {
+    "message": "ストリーミングリクエストに失敗しました"
+  },
+  "errorNetworkRequestFailed": {
+    "message": "自動再試行後もネットワークリクエストに失敗しました"
+  },
+  "errorTranscriptTooLong": {
+    "message": "この字幕は選択中のモデルには長すぎ、処理すると API リクエストが過剰になります。コンテキストウィンドウが大きいモデルを選択してください"
+  },
+  "errorTranslationEmpty": {
+    "message": "AI が空の翻訳を返しました"
+  },
+  "errorTranslationIncomplete": {
+    "message": "AI の字幕応答が不完全か、元の字幕をすべて網羅していません"
+  },
+  "errorTranslationInvalidLine": {
+    "message": "AI が解析できない字幕行を返しました"
+  },
+  "errorTranslationInvalidLineFields": {
+    "message": "AI が返した字幕行のフィールドが不正です"
+  },
+  "errorTranslationTimestampRange": {
+    "message": "AI が無効または対象範囲外の字幕タイムスタンプを返しました"
+  },
+  "errorTranslationTimestampOrder": {
+    "message": "AI が字幕タイムスタンプを誤った順序で返しました"
+  },
+  "errorTranslationAfterComplete": {
+    "message": "AI が完了マーカーの後に内容を返しました"
+  },
+  "errorTranslationAttemptLimit": {
+    "message": "字幕翻訳の再試行回数が上限に達しました"
+  },
+  "errorTranslationValidation": {
+    "message": "字幕翻訳の形式検証に失敗しました"
+  },
+  "modelDescDeepseekV4Flash": {
+    "message": "高速で低コストな V4.1 Flash。日常利用におすすめ"
+  },
+  "modelDescDeepseekV4": {
+    "message": "より強力な推論で複雑な内容に最適"
+  },
+  "modelDescGpt61Sol": {
+    "message": "性能と価格のバランスに優れ、推論は常に有効"
+  },
+  "modelDescGpt6Luna": {
+    "message": "低コスト・高スループットで要約と字幕翻訳に最適"
+  },
+  "modelDescGpt6Astra": {
+    "message": "OpenAI の最高性能で詳細分析に最適。料金は高め"
+  },
+  "modelDescClaudeSonnet": {
+    "message": "速度と知能のバランスに優れた動画要約"
+  },
+  "modelDescClaudeOpus": {
+    "message": "複雑な内容や長い動画向けの深い推論"
+  },
+  "modelDescClaudeHaiku": {
+    "message": "高速で低コストな字幕翻訳。長い入力は段階別料金"
+  },
+  "modelDescClaudeFable": {
+    "message": "難しい分析向けの高度な推論。料金は高め"
+  },
+  "modelDescGemini38Flash": {
+    "message": "1M コンテキストを備えた効率的な Flash モデル"
+  },
+  "modelDescGemini31Pro": {
+    "message": "複雑な分析向けの Pro プレビュー。入力が200Kトークンを超えると料金が上がります"
+  },
+  "modelDescKimiK3": {
+    "message": "1M コンテキストのフラッグシップ。推論は常に有効"
+  },
+  "modelDescQwenMax": {
+    "message": "複雑な内容の深い理解に適したフラッグシップ"
+  },
+  "modelDescQwenPlus": {
+    "message": "1M コンテキストを備えた高コスト性能モデル"
+  },
+  "modelDescQwenFlash": {
+    "message": "高速で低コスト。要約と字幕翻訳に最適"
+  },
+  "modelDescGlm53": {
+    "message": "1M コンテキストのフラッグシップ推論モデル"
+  },
+  "modelDescGlm53Flash": {
+    "message": "1M コンテキストの低コスト推論モデル"
+  },
+  "modelDescGlm53FlashX": {
+    "message": "1M コンテキストの高速推論モデル"
+  },
+  "modelDescGrok4": {
+    "message": "500K コンテキストを備えた多言語推論モデル"
+  },
+  "onboardingLabel": {
+    "message": "はじめての使い方"
+  },
+  "onboardingStep": {
+    "message": "$TOTAL$ ステップ中 $CURRENT$",
+    "placeholders": {
+      "current": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "onboardingSummaryTitle": {
+    "message": "要約・字幕パネルはここから"
+  },
+  "onboardingSummaryBody": {
+    "message": "プレーヤー右上の強調されたボタンでパネルを開きます。「AI 要約」で要点を確認し、「元の字幕」で字幕を読み、タイムスタンプから動画の該当箇所へ移動できます。"
+  },
+  "onboardingSubtitleTitle": {
+    "message": "二か国語字幕の切り替えはこちら"
+  },
+  "onboardingSubtitleBody": {
+    "message": "YouTube の CC ボタン横にある強調された翻訳ボタンで、この動画の二か国語字幕を切り替えます。API キーを保存すると原文と訳文を表示できます。言語や字幕の見た目は拡張機能の設定で変更できます。"
+  },
+  "onboardingKeyTitle": {
+    "message": "API キーとは？"
+  },
+  "apiKeyExplanation": {
+    "message": "API キーは AI サービスが発行する専用のアクセスキーです。この拡張機能が AI に動画の要約や翻訳を依頼するために使います。"
+  },
+  "apiKeyMembershipHint": {
+    "message": "ログインパスワードや ChatGPT などのチャットサービスの有料プランとは別のものです。API の料金は通常別途発生します。残高や使用量はサービスの管理画面で確認してください。"
+  },
+  "onboardingKeyReady": {
+    "message": "API キーは保存済みです。AI 要約や字幕翻訳を利用できます。"
+  },
+  "onboardingOpenPanel": {
+    "message": "パネルを開いてみる"
+  },
+  "onboardingNext": {
+    "message": "次へ"
+  },
+  "onboardingBack": {
+    "message": "戻る"
+  },
+  "onboardingSkip": {
+    "message": "スキップ"
+  },
+  "onboardingLater": {
+    "message": "あとで設定"
+  },
+  "onboardingSetup": {
+    "message": "API キーを設定"
+  },
+  "onboardingDone": {
+    "message": "使い始める"
+  },
+  "onboardingSetupFallback": {
+    "message": "ブラウザーのツールバーで拡張機能のアイコンをクリックし、「AI モデル」で API キーを保存してください。"
+  },
+  "onboardingReplay": {
+    "message": "使い方ガイドをもう一度見る"
+  },
+  "onboardingReplayHint": {
+    "message": "YouTube の動画を開いてから、もう一度このボタンをクリックしてください。"
+  },
+  "onboardingOpenYouTube": {
+    "message": "YouTube を開く ↗"
+  },
+  "testBuild": {
+    "message": "テスト版"
+  },
+  "errorTranslationValidationReason": {
+    "message": "字幕翻訳の検証に失敗しました：$1。この区間を再試行してください。"
+  },
+  "captionValidationFormat": {
+    "message": "モデルの応答形式が正しくありません"
+  },
+  "captionValidationSource": {
+    "message": "原文が変更または省略されました"
+  },
+  "captionValidationTiming": {
+    "message": "区切り位置に信頼できる時刻情報がありません"
+  },
+  "captionValidationLength": {
+    "message": "字幕がまだ長すぎます"
+  },
+  "captionValidationUploaded": {
+    "message": "アップロード字幕の区切りが変更されました"
+  },
+  "exportCaptionDiagnostics": {
+    "message": "字幕診断をエクスポート"
+  },
+  "captionDiagnosticsTitle": {
+    "message": "ローカルのテスト診断：元の字幕とモデルの応答を含み、API キーは含みません。"
+  }
 }

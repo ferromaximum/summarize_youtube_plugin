@@ -82,7 +82,7 @@ describe("localized summary AI requests", () => {
     });
   });
 
-  it("applies the selected customization to summary generation and translation", async () => {
+  it("applies the selected customization to summary generation only", async () => {
     const { requests } = installMockPort();
     vi.spyOn(console, "info").mockImplementation(() => {});
 
@@ -92,16 +92,15 @@ describe("localized summary AI requests", () => {
       undefined,
       "Smolder 固定译为斯莫德。",
     ));
-    await consume(translateSummaryStream(
-      "## Smolder",
-      "zh-CN",
-      undefined,
-      "Smolder 固定译为斯莫德。",
-    ));
+    await consume(summarizeTextStream("[00:00] Other video", "zh-CN"));
+    await consume(translateSummaryStream("## Smolder", "zh-CN"));
 
-    expect(requests).toHaveLength(2);
-    expect(requests.every((request) => request.systemPrompt.includes("Smolder 固定译为斯莫德。")))
-      .toBe(true);
+    expect(requests).toHaveLength(3);
+    expect(requests[0].systemPrompt).toContain("Smolder 固定译为斯莫德。");
+    expect(requests[1].systemPrompt).not.toContain("Smolder 固定译为斯莫德。");
+    expect(requests[1].systemPrompt).toContain("О чём видео.");
+    expect(requests[2].systemPrompt).not.toContain("Smolder 固定译为斯莫德。");
+    expect(requests[2].systemPrompt).not.toContain("О чём видео.");
   });
 
   it("uses temperature zero for language repair", async () => {
@@ -134,9 +133,11 @@ describe("localized summary AI requests", () => {
     expect(requests.slice(0, 2).some((request) => request.userPrompt.includes("middle-marker")))
       .toBe(true);
     expect(requests[2].userPrompt).toContain("REDUCED TRANSCRIPT NOTES");
-    expect(requests.every((request) => (
-      request.systemPrompt.includes("Keep game item names consistent.")
+    expect(requests.slice(0, 2).every((request) => (
+      !request.systemPrompt.includes("Keep game item names consistent.")
+      && !request.systemPrompt.includes("О чём видео.")
     ))).toBe(true);
+    expect(requests[2].systemPrompt).toContain("Keep game item names consistent.");
     expect(requests.some((request) => request.userPrompt.includes("middle omitted"))).toBe(false);
   });
 

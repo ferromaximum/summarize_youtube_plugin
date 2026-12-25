@@ -17,6 +17,7 @@ import {
   buildSummaryTranslationUserPrompt,
   getSummaryLanguageReminder,
   getSystemPrompt,
+  getCondensationSystemPrompt,
 } from "./prompts";
 import { getSettings } from "./storage";
 import { resolveAISelection } from "./model-registry";
@@ -115,7 +116,6 @@ async function reduceToContextBudget(
   maxChars: number,
   outputLanguage: OutputLanguage,
   signal?: AbortSignal,
-  customInstruction: string = "",
   videoTitle: string = "",
 ): Promise<{ text: string; passes: number }> {
   let text = transcript;
@@ -136,7 +136,7 @@ ${buildVideoTitleSection(videoTitle)}This is section ${index + 1} of ${chunks.le
 ${chunks[index]}
 <<<END OF SECTION>>>`;
       partials.push(await collectStream(streamAIText(
-        getSystemPrompt(outputLanguage, customInstruction),
+        getCondensationSystemPrompt(outputLanguage),
         prompt,
         { ...summaryStreamOptions(signal), maxOutputTokens: 4096 },
       )));
@@ -167,7 +167,6 @@ export async function* summarizeTextStream(
     maxChars,
     outputLanguage,
     signal,
-    customInstruction,
     videoTitle,
   );
   const text = reduced.text;
@@ -207,10 +206,9 @@ export async function* translateSummaryStream(
   summary: string,
   outputLanguage: OutputLanguage,
   signal?: AbortSignal,
-  customInstruction: string = "",
 ): AsyncGenerator<string> {
   yield* streamAIText(
-    buildSummaryTranslationSystemPrompt(outputLanguage, customInstruction),
+    buildSummaryTranslationSystemPrompt(outputLanguage),
     buildSummaryTranslationUserPrompt(summary),
     summaryStreamOptions(signal),
   );
@@ -318,7 +316,6 @@ export async function prepareQuestionContext(
   transcriptText: string,
   outputLanguage: OutputLanguage,
   signal?: AbortSignal,
-  customInstruction: string = "",
   videoTitle: string = "",
 ): Promise<QuestionContext> {
   const identity = await getActiveAIIdentity();
@@ -328,7 +325,7 @@ export async function prepareQuestionContext(
     summaryInputCharBudget(model.contextWindow) - QUESTION_RESERVE_CHARS,
   );
   const reduced = await reduceToContextBudget(
-    transcriptText, maxChars, outputLanguage, signal, customInstruction, videoTitle,
+    transcriptText, maxChars, outputLanguage, signal, videoTitle,
   );
   return { captions: reduced.text, condensed: reduced.passes > 0 };
 }
@@ -343,7 +340,6 @@ export async function* askVideoQuestionStream(params: {
   history: VideoQuestionTurn[];
   question: string;
   outputLanguage: OutputLanguage;
-  customInstruction?: string;
   signal?: AbortSignal;
 }): AsyncGenerator<string> {
   const history = params.history.slice(-MAX_HISTORY_TURNS).map((turn) => ({
@@ -351,7 +347,7 @@ export async function* askVideoQuestionStream(params: {
     answer: clip(turn.answer, MAX_HISTORY_ANSWER_CHARS),
   }));
   yield* streamAIText(
-    buildVideoQuestionSystemPrompt(params.outputLanguage, params.customInstruction),
+    buildVideoQuestionSystemPrompt(params.outputLanguage),
     buildVideoQuestionUserPrompt({
       videoTitle: params.videoTitle,
       captions: params.context.captions,

@@ -375,7 +375,6 @@ export class SummaryController {
     }
     const requestId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     const controller = new AbortController();
-    const customInstruction = this.host.getCustomInstruction();
     this.translationAbort = controller;
     let renderFrameId: number | null = null;
     let pendingRender = false;
@@ -409,7 +408,6 @@ export class SummaryController {
         sourceSummary.text,
         sourceSummary.outputLanguage,
         controller.signal,
-        customInstruction,
       )) {
         assertSourceCurrent();
         if (!streamStarted) {

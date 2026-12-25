@@ -5,6 +5,8 @@ import {
   buildSummaryTranslationSystemPrompt,
   buildSummaryTranslationUserPrompt,
   buildTargetLanguageRules,
+  buildVideoQuestionSystemPrompt,
+  getCondensationSystemPrompt,
   getSystemPrompt,
 } from "./prompts";
 import { buildTranslationSystemPrompt } from "./transcript-translation";
@@ -74,5 +76,26 @@ describe("video title in summary prompts", () => {
   it("omits the title section when the title is unknown", async () => {
     const { buildSummaryUserPrompt } = await import("./prompts");
     expect(buildSummaryUserPrompt("[00:01] hi", "en", "  ")).not.toContain("Video title");
+  });
+});
+
+describe("default summary prompt", () => {
+  it("ships the explanatory digest prompt as the built-in default", () => {
+    const prompt = getSystemPrompt("ru");
+    expect(prompt).toContain("Что происходит.");
+    expect(prompt).toContain("180–260");
+  });
+
+  it("lets an active custom prompt replace the built-in default", () => {
+    const prompt = getSystemPrompt("ru", "Мой промпт");
+    expect(prompt).toContain('"Мой промпт"');
+    expect(prompt).not.toContain("Что происходит.");
+  });
+
+  it("does not leak the summary prompt into questions, translations or condensation", () => {
+    expect(buildVideoQuestionSystemPrompt("ru")).not.toContain("О чём видео.");
+    expect(buildSummaryTranslationSystemPrompt("ru")).not.toContain("О чём видео.");
+    expect(getCondensationSystemPrompt("ru")).not.toContain("О чём видео.");
+    expect(getCondensationSystemPrompt("ru")).toContain("Output requirements");
   });
 });

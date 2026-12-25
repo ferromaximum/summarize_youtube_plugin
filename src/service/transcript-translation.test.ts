@@ -51,7 +51,7 @@ describe("stable source blocks", () => {
     expect(prompt.contextBefore).toBe("before");
     expect(prompt.contextAfter).toBe("after");
     expect(prompt.keepTogether).toBeUndefined();
-    expect(buildTranslationSystemPrompt("zh-CN", "term rule")).toContain("term rule");
+    expect(buildTranslationSystemPrompt("zh-CN")).toContain("Segment and translate TARGET into");
   });
 });
 
@@ -132,14 +132,13 @@ describe("combined segmentation and translation requests", () => {
     '{"segments":[{"source":"a","translation":"b","start":1}]}',
     '{"segments":[]}', '{"segments":[{"source":"a","translation":""}]}', 'not json',
   ])("rejects malformed or model-timed output", (raw) => expect(() => parseTranslationResponse(raw)).toThrow(TranslationFormatError));
-  it("retries a source rewrite with the validation error and keeps the custom prompt", async () => {
+  it("retries a source rewrite with the validation error", async () => {
     stream.mockImplementationOnce(() => tokens(JSON.stringify({ segments: [{ source: "Changed.", translation: "错" }] })))
       .mockImplementationOnce(() => tokens(response));
     const tr = source();
-    await translateTranscriptChunk(tr, buildTranslationChunks(tr.segments)[0], "zh-CN", undefined, undefined, "term rule");
+    await translateTranscriptChunk(tr, buildTranslationChunks(tr.segments)[0], "zh-CN");
     expect(stream).toHaveBeenCalledTimes(2);
     expect(JSON.parse(stream.mock.calls[1][1]).correction).toContain("exactly");
-    expect(stream.mock.calls[1][0]).toContain("term rule");
   });
   it("bounds failed format attempts without recursively translating smaller blocks", async () => {
     stream.mockImplementation(() => tokens("{}"));
@@ -314,9 +313,8 @@ describe("fixed-caption recovery within the shared retry budget", () => {
     stream.mockImplementationOnce(() => tokens('{"segments":[{"source":"I agree.","translation":"同意"}]}'))
       .mockImplementationOnce(() => tokens('{"segments":[{"source":"I agree.","translation":"同意"}]}'))
       .mockImplementationOnce(() => tokens('{"translations":[{"cueId":0,"translation":"同意。"},{"cueId":1,"translation":"我同意。"}]}'));
-    const result = await translateTranscriptChunk(tr, chunk, "zh-CN", undefined, undefined, "term rule");
+    const result = await translateTranscriptChunk(tr, chunk, "zh-CN");
     expect(stream).toHaveBeenCalledTimes(3);
-    expect(stream.mock.calls[2][0]).toContain("term rule");
     expect(stream.mock.calls[2][0]).not.toContain("EXACT contiguous");
     expect(JSON.parse(stream.mock.calls[2][1]).target).toEqual([
       { cueId: 0, source: "I agree." }, { cueId: 1, source: "I agree." },
