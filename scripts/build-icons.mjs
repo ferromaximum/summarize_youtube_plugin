@@ -1,12 +1,9 @@
 import sharp from "sharp";
 
-const outputs = [
-  { size: 16, source: "assets/icons/icon16-source.svg" },
-  { size: 48, source: "assets/icons/icon.svg" },
-  { size: 128, source: "assets/icons/icon.svg" },
-];
+const source = "assets/icons/icon-source.png";
+const sizes = [16, 48, 128];
 
-await Promise.all(outputs.map(({ size, source }) =>
+await Promise.all(sizes.map((size) =>
   sharp(source)
     .resize(size, size)
     .png()
