@@ -98,9 +98,9 @@ describe("localized summary AI requests", () => {
     expect(requests).toHaveLength(3);
     expect(requests[0].systemPrompt).toContain("Smolder 固定译为斯莫德。");
     expect(requests[1].systemPrompt).not.toContain("Smolder 固定译为斯莫德。");
-    expect(requests[1].systemPrompt).toContain("О чём видео.");
+    expect(requests[1].systemPrompt).toContain("What the video is about.");
     expect(requests[2].systemPrompt).not.toContain("Smolder 固定译为斯莫德。");
-    expect(requests[2].systemPrompt).not.toContain("О чём видео.");
+    expect(requests[2].systemPrompt).not.toContain("What the video is about.");
   });
 
   it("uses temperature zero for language repair", async () => {
@@ -135,7 +135,7 @@ describe("localized summary AI requests", () => {
     expect(requests[2].userPrompt).toContain("REDUCED TRANSCRIPT NOTES");
     expect(requests.slice(0, 2).every((request) => (
       !request.systemPrompt.includes("Keep game item names consistent.")
-      && !request.systemPrompt.includes("О чём видео.")
+      && !request.systemPrompt.includes("What the video is about.")
     ))).toBe(true);
     expect(requests[2].systemPrompt).toContain("Keep game item names consistent.");
     expect(requests.some((request) => request.userPrompt.includes("middle omitted"))).toBe(false);

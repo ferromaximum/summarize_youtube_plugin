@@ -82,20 +82,30 @@ describe("video title in summary prompts", () => {
 describe("default summary prompt", () => {
   it("ships the explanatory digest prompt as the built-in default", () => {
     const prompt = getSystemPrompt("ru");
-    expect(prompt).toContain("Что происходит.");
+    expect(prompt).toContain("What happens.");
     expect(prompt).toContain("180–260");
+  });
+
+  it("keeps the built-in default language-neutral so the answer follows the selected output language", () => {
+    for (const code of ["ru", "en", "zh-CN"] as const) {
+      const prompt = getSystemPrompt(code);
+      expect(prompt).not.toMatch(/[А-Яа-яЁё]/);
+      expect(prompt).toContain("headings in the target language");
+    }
+    expect(getSystemPrompt("ru")).toContain("Target language: **Russian** (ru)");
+    expect(getSystemPrompt("en")).toContain("Target language: **English** (en)");
   });
 
   it("lets an active custom prompt replace the built-in default", () => {
     const prompt = getSystemPrompt("ru", "Мой промпт");
     expect(prompt).toContain('"Мой промпт"');
-    expect(prompt).not.toContain("Что происходит.");
+    expect(prompt).not.toContain("What happens.");
   });
 
   it("does not leak the summary prompt into questions, translations or condensation", () => {
-    expect(buildVideoQuestionSystemPrompt("ru")).not.toContain("О чём видео.");
-    expect(buildSummaryTranslationSystemPrompt("ru")).not.toContain("О чём видео.");
-    expect(getCondensationSystemPrompt("ru")).not.toContain("О чём видео.");
+    expect(buildVideoQuestionSystemPrompt("ru")).not.toContain("What the video is about.");
+    expect(buildSummaryTranslationSystemPrompt("ru")).not.toContain("What the video is about.");
+    expect(getCondensationSystemPrompt("ru")).not.toContain("What the video is about.");
     expect(getCondensationSystemPrompt("ru")).toContain("Output requirements");
   });
 });

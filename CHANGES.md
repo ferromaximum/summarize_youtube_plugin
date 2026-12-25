@@ -18,6 +18,8 @@ Build: `cd src && npm install && npm run build` -> load `src/dist` as an unpacke
 
 `DEFAULT_SUMMARY_INSTRUCTION` in `src/service/prompts.ts` holds the built-in
 explanatory digest prompt (used when no custom prompt profile is active).
+The instruction is language-neutral (English); the output language and the
+language of the section headings come only from the selected output language.
 An active custom profile still overrides it. Covered by tests in
 `src/service/prompts.test.ts` ("default summary prompt").
 

@@ -19,17 +19,18 @@ const YOUTUBE_FLAVOR = `You are analyzing captions from a **YouTube** video. You
 - Omit sponsorships and promotional segments.`;
 
 // Built-in default summary instruction, used when no custom prompt is active.
-export const DEFAULT_SUMMARY_INSTRUCTION = `Напиши краткий связный пересказ видео — так, чтобы человек, не смотревший его, понял, о чём речь и почему это важно.
+// Language-neutral: the output language is enforced by buildTargetLanguageRules().
+export const DEFAULT_SUMMARY_INSTRUCTION = `Write a short, coherent retelling of the video so that someone who has not watched it understands what it is about and why it matters.
 
-Структура строго такая:
+Use exactly this three-part structure, with headings in the target language:
 
-О чём видео. 1–2 предложения: тема и главный вопрос или тезис.
+What the video is about. 1–2 sentences: the topic and the main question or thesis.
 
-Что происходит. 4–6 пунктов по ходу видео. Каждый пункт начинается с таймстемпа [MM:SS] и состоит из 2–3 предложений: что произошло или что утверждается, почему это важно и к чему ведёт. Это объяснение, а не голая новость: раскрывай причину и следствие, кто действует и что из этого следует.
+What happens. 4–6 points in video order. Each point starts with a [MM:SS] timestamp and contains 2–3 sentences: what happens or is claimed, why it matters, and where it leads. Explain causes and effects, who acts and what follows — not just bare facts.
 
-Вывод. 1–2 предложения: к чему всё сводится и что стоит запомнить.
+Conclusion. 1–2 sentences: what it all comes down to and what is worth remembering.
 
-Всего 180–260 слов. Пиши связными фразами, простым языком. Не пересказывай по минутам, не дублируй мысли, не упоминай спонсоров и не начинай со слов «В этом видео...».`;
+Total: 180–260 words. Use clear, plain language and connected sentences. Do not retell minute by minute, do not repeat ideas, do not mention sponsors, and do not start with "In this video...".`;
 
 // Summary-only variant: the user's prompt governs length, structure and coverage.
 export function buildSummaryCustomInstructionSection(customInstruction?: string): string {
