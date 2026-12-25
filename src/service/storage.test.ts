@@ -325,6 +325,23 @@ describe("settings and API key storage", () => {
     expect(syncStore[`vas-custom-prompt:${first.id}`]).toBeUndefined();
   });
 
+  it("serves built-in presets without storing them and reserves their names", async () => {
+    const {
+      getCustomPromptProfile,
+      getCustomPromptProfiles,
+      saveCustomPromptProfile,
+    } = await import("./storage");
+    expect(await getCustomPromptProfile("builtin-simple")).toEqual({
+      id: "builtin-simple",
+      name: "Simple",
+      instruction: "Объясни суть видео простыми словами в 4–6 предложениях.",
+    });
+    expect(await getCustomPromptProfiles()).toEqual([]);
+    expect(syncStore["vas-custom-prompt:builtin-simple"]).toBeUndefined();
+    await expect(saveCustomPromptProfile({ name: "Simple", instruction: "Other" }))
+      .rejects.toMatchObject({ code: "name-duplicate" });
+  });
+
   it("enforces the ten-profile and 500-character limits", async () => {
     const { saveCustomPromptProfile } = await import("./storage");
     await expect(saveCustomPromptProfile({ name: "Long", instruction: "字".repeat(501) }))

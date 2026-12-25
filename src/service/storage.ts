@@ -20,6 +20,7 @@ import {
   type SubtitleStyleSettings,
 } from "./subtitle-style";
 import {
+  BUILTIN_PROMPT_PROFILES,
   CustomPromptValidationError,
   DEFAULT_TRANSLATION_CHUNK_PRESET,
   MAX_CUSTOM_PROMPT_INSTRUCTION_CHARS,
@@ -265,6 +266,8 @@ export async function getCustomPromptProfile(
   id: string | null | undefined,
 ): Promise<CustomPromptProfile | null> {
   if (!id) return null;
+  const builtin = BUILTIN_PROMPT_PROFILES.find((profile) => profile.id === id);
+  if (builtin) return builtin;
   const key = customPromptStorageKey(id);
   const stored = await chrome.storage.sync.get(key);
   const profile = normalizeCustomPromptProfile(stored[key]);
@@ -292,7 +295,7 @@ export async function saveCustomPromptProfile(input: {
   if (!existing && profiles.length >= MAX_CUSTOM_PROMPT_PROFILES) {
     throw new CustomPromptValidationError("profile-limit");
   }
-  if (profiles.some((profile) => (
+  if ([...BUILTIN_PROMPT_PROFILES, ...profiles].some((profile) => (
     profile.id !== input.id && profile.name.localeCompare(name, undefined, { sensitivity: "accent" }) === 0
   ))) {
     throw new CustomPromptValidationError("name-duplicate");

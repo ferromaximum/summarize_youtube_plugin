@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BUILTIN_PROMPT_PROFILES,
   DEFAULT_TRANSLATION_CHUNK_PRESET,
   getTranslationChunkLimits,
   normalizeCustomPromptProfile,
@@ -19,6 +20,14 @@ describe("AI control settings", () => {
   it("counts and truncates Unicode code points without splitting emoji", () => {
     expect(unicodeLength("术语🎮表")).toBe(4);
     expect(truncateUnicode("术语🎮表", 3)).toBe("术语🎮");
+  });
+
+  it("ships the built-in Simple summary preset", () => {
+    expect(BUILTIN_PROMPT_PROFILES).toContainEqual({
+      id: "builtin-simple",
+      name: "Simple",
+      instruction: "Объясни суть видео простыми словами в 4–6 предложениях.",
+    });
   });
 
   it("normalizes valid prompt profiles and rejects oversized or malformed values", () => {

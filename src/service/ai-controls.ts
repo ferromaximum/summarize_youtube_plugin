@@ -8,6 +8,15 @@ export interface CustomPromptProfile {
   instruction: string;
 }
 
+/** Built-in presets: always available, read-only, not stored in sync storage. */
+export const BUILTIN_PROMPT_PROFILES: readonly CustomPromptProfile[] = [
+  {
+    id: "builtin-simple",
+    name: "Simple",
+    instruction: "Объясни суть видео простыми словами в 4–6 предложениях.",
+  },
+];
+
 export type CustomPromptValidationCode =
   | "name-required"
   | "name-too-long"

@@ -32,3 +32,10 @@ Now the custom prompt (and `DEFAULT_SUMMARY_INSTRUCTION`) applies to summary
 generation only; questions, translations and condensation passes are clean.
 Tests: "applies the selected customization to summary generation only",
 "does not leak the summary prompt into questions, translations or condensation".
+
+## Built-in "Simple" preset
+
+`BUILTIN_PROMPT_PROFILES` in `src/service/ai-controls.ts` defines a read-only
+preset named "Simple": "Объясни суть видео простыми словами в 4–6 предложениях."
+It appears in the Custom instruction dropdown alongside user profiles and is
+resolved by `getCustomPromptProfile()` without being stored in sync storage.

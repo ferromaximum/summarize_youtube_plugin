@@ -16,6 +16,7 @@ import {
   type Settings,
 } from "../service/storage";
 import {
+  BUILTIN_PROMPT_PROFILES,
   CustomPromptValidationError,
   MAX_CUSTOM_PROMPT_INSTRUCTION_CHARS,
   MAX_CUSTOM_PROMPT_NAME_CHARS,
@@ -397,29 +398,34 @@ function updateSubtitleTypography(): void {
   }, 300);
 }
 
+function availablePromptProfiles(): CustomPromptProfile[] {
+  return [...BUILTIN_PROMPT_PROFILES, ...customPromptProfiles];
+}
+
 function renderCustomPromptSelect(activeId: string | null): void {
   customPromptSelect.innerHTML = "";
   const noneOption = document.createElement("option");
   noneOption.value = "";
   noneOption.textContent = t("customPromptNone");
   customPromptSelect.appendChild(noneOption);
-  for (const profile of customPromptProfiles) {
+  for (const profile of availablePromptProfiles()) {
     const option = document.createElement("option");
     option.value = profile.id;
     option.textContent = profile.name;
     customPromptSelect.appendChild(option);
   }
-  customPromptSelect.value = customPromptProfiles.some((profile) => profile.id === activeId)
+  customPromptSelect.value = availablePromptProfiles().some((profile) => profile.id === activeId)
     ? activeId!
     : "";
   updateCustomPromptButtons();
 }
 
 function updateCustomPromptButtons(): void {
-  const hasSelection = Boolean(customPromptSelect.value);
+  const selectedId = customPromptSelect.value;
+  const hasUserSelection = customPromptProfiles.some((profile) => profile.id === selectedId);
   newPromptBtn.disabled = customPromptProfiles.length >= MAX_CUSTOM_PROMPT_PROFILES;
-  editPromptBtn.disabled = !hasSelection;
-  deletePromptBtn.disabled = !hasSelection;
+  editPromptBtn.disabled = !hasUserSelection;
+  deletePromptBtn.disabled = !hasUserSelection;
 }
 
 function updatePromptCharacterCount(): void {
