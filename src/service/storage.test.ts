@@ -334,7 +334,7 @@ describe("settings and API key storage", () => {
     expect(await getCustomPromptProfile("builtin-simple")).toEqual({
       id: "builtin-simple",
       name: "Simple",
-      instruction: "Объясни суть видео простыми словами в 4–6 предложениях.",
+      instruction: "Объясни суть видео простыми словами в 4–6 коротких предложениях. Каждое предложение — не длиннее 15 слов, весь ответ — не длиннее 80 слов. Без заголовков, списков и таймстемпов.",
     });
     expect(await getCustomPromptProfiles()).toEqual([]);
     expect(syncStore["vas-custom-prompt:builtin-simple"]).toBeUndefined();
