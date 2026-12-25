@@ -254,7 +254,11 @@ export class Panel {
     btn.addEventListener("mouseleave", () => {
       btn.style.background = "rgba(0, 0, 0, 0.55)";
     });
-    btn.addEventListener("click", () => this.open());
+    btn.addEventListener("click", () => {
+      this.open();
+      this.setActiveTab(this.summarizeBtn);
+      this.callbacks.onSummarize();
+    });
     return btn;
   }
 
