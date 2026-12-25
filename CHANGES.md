@@ -36,6 +36,6 @@ Tests: "applies the selected customization to summary generation only",
 ## Built-in "Simple" preset
 
 `BUILTIN_PROMPT_PROFILES` in `src/service/ai-controls.ts` defines a read-only
-preset named "Simple": "Объясни суть видео простыми словами в 4–6 коротких предложениях. Каждое предложение — не длиннее 15 слов, весь ответ — не длиннее 80 слов. Без заголовков, списков и таймстемпов."
+preset named "Simple": "Объясни суть видео простыми словами в 4–6 предложениях. Каждое предложение — 15–25 слов, весь ответ — 100–150 слов. Передай главную тему, ключевые мысли и вывод, без заголовков, списков, таймстемпов и лишних подробностей."
 It appears in the Custom instruction dropdown alongside user profiles and is
 resolved by `getCustomPromptProfile()` without being stored in sync storage.
