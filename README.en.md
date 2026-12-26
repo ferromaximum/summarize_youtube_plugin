@@ -51,7 +51,7 @@ A Chrome extension for YouTube. Use your own AI API key to summarize videos, rea
 
 ### Multiple AI Providers
 
-DeepSeek, OpenAI, Anthropic Claude, Google Gemini, Moonshot Kimi, Tongyi Qwen, Zhipu GLM, and xAI Grok are supported, with model switching available in the extension settings.
+DeepSeek, OpenAI, Anthropic Claude, Google Gemini, Moonshot Kimi, Tongyi Qwen, Zhipu GLM, xAI Grok, and Polza.ai are supported, with model switching available in the extension settings.
 
 You only need to configure an API key from one provider. Any usage fees are charged by that provider according to its own pricing rules.
 
@@ -96,6 +96,7 @@ Once the build is complete, a `dist` directory will be created in the project.
    - [Tongyi Qwen](https://bailian.console.aliyun.com/#/api-key)
    - [Zhipu GLM](https://open.bigmodel.cn/usercenter/apikeys)
    - [xAI](https://console.x.ai)
+   - [Polza.ai](https://polza.ai/dashboard/api-keys)
 2. Click the extension icon in the Chrome toolbar
 3. Choose the settings popup language and the output language for summaries and translations as needed
 4. Select an AI provider and model

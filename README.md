@@ -2,7 +2,7 @@
 
 > Русский | [English](README.en.md) | [简体中文](README.zh-CN.md)
 
-Форк расширения [zwWangcn/summarize_youtube_plugin](https://github.com/zwWangcn/summarize_youtube_plugin) v1.7.1 (лицензия MIT). Chrome-расширение (Manifest V3) для YouTube: саммари видео по субтитрам, вопросы по видео (вкладка Ask), перевод субтитров и саммари. Работает на своём API-ключе: DeepSeek, OpenAI, Anthropic, Gemini, Moonshot, DashScope, Zhipu, xAI.
+Форк расширения [zwWangcn/summarize_youtube_plugin](https://github.com/zwWangcn/summarize_youtube_plugin) v1.7.1 (лицензия MIT). Chrome-расширение (Manifest V3) для YouTube: саммари видео по субтитрам, вопросы по видео (вкладка Ask), перевод субтитров и саммари. Работает на своём API-ключе: DeepSeek, OpenAI, Anthropic, Gemini, Moonshot, DashScope, Zhipu, xAI, Polza.ai.
 
 ## Что изменено относительно оригинала
 
@@ -21,7 +21,7 @@
 ```bash
 npm install
 npm run build        # -> dist/
-npm test             # 523 теста
+npm test             # 526 тестов
 npx tsc --noEmit     # проверка типов
 ```
 
@@ -38,7 +38,7 @@ npx tsc --noEmit     # проверка типов
 
 - Единственный сетевой канал наружу — API выбранного провайдера (адреса провайдеров заданы жёстко, подменить настройками нельзя).
 - Ключ хранится в `chrome.storage.local` (не синхронизируется) и уходит только в заголовке запроса к провайдеру.
-- Права: `storage`, `youtube.com` и домены 8 API-провайдеров. Аналитики и телеметрии нет, `eval` нет, `update_url` нет.
+- Права: `storage`, `youtube.com` и домены 9 API-провайдеров. Аналитики и телеметрии нет, `eval` нет, `update_url` нет.
 - `innerHTML`: только статические шаблоны либо `marked` → `DOMPurify.sanitize`.
 - Внешние запросы идут из service worker; контент-скрипт общается с ним через порт.
 - Логи без ключа и без контента.

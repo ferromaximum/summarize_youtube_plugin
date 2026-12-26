@@ -51,7 +51,7 @@
 
 ### 多家 AI 服务可选
 
-支持 DeepSeek、OpenAI、Anthropic Claude、Google Gemini、Moonshot Kimi、通义千问 Qwen、智谱 GLM 和 xAI Grok，并可在扩展设置中切换模型。
+支持 DeepSeek、OpenAI、Anthropic Claude、Google Gemini、Moonshot Kimi、通义千问 Qwen、智谱 GLM、xAI Grok 和 Polza.ai，并可在扩展设置中切换模型。
 
 你只需要配置其中一家服务商的 API Key。调用产生的费用由对应服务商按照其规则收取。
 
@@ -96,6 +96,7 @@ npm run build
    - [通义千问](https://bailian.console.aliyun.com/#/api-key)
    - [智谱 GLM](https://open.bigmodel.cn/usercenter/apikeys)
    - [xAI](https://console.x.ai)
+   - [Polza.ai](https://polza.ai/dashboard/api-keys)
 2. 点击 Chrome 工具栏中的扩展图标
 3. 按需选择界面语言、总结与翻译的输出语言，以及优先获取的字幕语言（默认英语；先匹配音轨语言，无法匹配时使用此设置，再取第一条字幕）
 4. 选择 AI 服务商和模型

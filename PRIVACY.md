@@ -10,7 +10,7 @@ Last updated / 最后更新：2026-09-04
 
 ### 扩展处理的数据
 
-- **API Key**：用户为 DeepSeek、OpenAI、Anthropic、Google Gemini、Moonshot、阿里云通义千问、智谱 GLM 或 xAI 提供的访问凭证。
+- **API Key**：用户为 DeepSeek、OpenAI、Anthropic、Google Gemini、Moonshot、阿里云通义千问、智谱 GLM xAI 或 Polza.ai 提供的访问凭证。
 - **网站内容**：用户主动处理的视频标题、视频标识和字幕文本。
 - **设置**：所选 AI 服务商、模型、设置弹窗界面语言、输出语言、字幕翻译分块档位，以及用户保存的自定义 AI 提示词。
 - **生成内容**：AI 返回的总结与字幕译文。
@@ -54,7 +54,7 @@ YouTube AI Summary & Translation extracts captions from YouTube pages and uses a
 
 ### Data handled by the extension
 
-- **API keys** supplied by the user for DeepSeek, OpenAI, Anthropic, Google Gemini, Moonshot, Alibaba Cloud Qwen, Zhipu GLM, or xAI.
+- **API keys** supplied by the user for DeepSeek, OpenAI, Anthropic, Google Gemini, Moonshot, Alibaba Cloud Qwen, Zhipu GLM, xAI, or Polza.ai.
 - **Website content**, including the title, identifier, and transcript of a video the user chooses to process.
 - **Settings**, including the selected provider, model, popup interface language, output language, caption translation chunk preset, and user-saved custom AI instructions.
 - **Generated content**, including summaries and translated captions.

@@ -576,7 +576,9 @@ function updateApiKeyUI(provider: ProviderInfo): void {
     ? "sk-ant-..."
     : provider.id === "gemini"
       ? "AIza..."
-      : "sk-...";
+      : provider.id === "polza"
+        ? "pza_..."
+        : "sk-...";
 }
 
 // ── Events ───────────────────────────────────────────────────────────

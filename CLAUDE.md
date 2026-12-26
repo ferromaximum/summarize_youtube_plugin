@@ -18,7 +18,7 @@ npm run preview   # vite preview（一般用不到，扩展直接加载 dist/）
 
 这是一个 **Chrome Extension Manifest V3** 项目，为 YouTube 视频提供 AI 驱动的流式总结。核心技术栈：TypeScript + Vite + CRXJS。
 
-支持 8 家 AI 供应商（DeepSeek、OpenAI GPT、Anthropic Claude、Google Gemini、Moonshot Kimi、通义千问 Qwen、智谱 GLM、xAI Grok），通过 Provider Adapter 模式统一三种 API 格式（OpenAI-compat、Anthropic Messages、Gemini）。
+支持 9 家 AI 供应商（DeepSeek、OpenAI GPT、Anthropic Claude、Google Gemini、Moonshot Kimi、通义千问 Qwen、智谱 GLM、xAI Grok、Polza.ai），通过 Provider Adapter 模式统一三种 API 格式（OpenAI-compat、Anthropic Messages、Gemini）。
 
 ### 组件模型与通信
 

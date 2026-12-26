@@ -99,6 +99,7 @@ describe("openai-compatible request body", () => {
     ["openai", "gpt-6.1-sol"],
     ["openai", "gpt-6-astra"],
     ["grok", "grok-4.7"],
+    ["polza", "deepseek/deepseek-v4.1-flash-1214"],
     ["zhipu", "glm-5.3-flash"],
     ["zhipu", "glm-5.3-flashx"],
   ])("never disables required reasoning on %s / %s", (provider, model) => {

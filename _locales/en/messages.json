@@ -843,6 +843,9 @@
   "modelDescGrok4": {
     "message": "Multilingual reasoning with a 500K context window"
   },
+  "modelDescPolzaDeepseekFlash1214": {
+    "message": "DeepSeek V4.1 Flash 1214 via Polza.ai: fast and economical for everyday summaries"
+  },
   "onboardingLabel": {
     "message": "Getting started"
   },

@@ -292,6 +292,26 @@ export const PROVIDERS: ProviderInfo[] = [
       },
     ],
   },
+
+  // ---- Polza.ai ----
+  {
+    id: "polza",
+    name: "Polza.ai",
+    baseURL: "https://polza.ai/api/v1",
+    apiFormat: "openai-compat",
+    docsUrl: "https://polza.ai/dashboard/api-keys",
+    iconLetter: "PZ",
+    models: [
+      {
+        id: "deepseek/deepseek-v4.1-flash-1214",
+        name: "DeepSeek V4.1 Flash 1214",
+        provider: "polza",
+        descriptionKey: "modelDescPolzaDeepseekFlash1214",
+        paramSize: "—",
+        contextWindow: 1_050_000,
+      },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -377,6 +397,7 @@ export function getAIRequestProfile(
   const openAIReasoningModel = providerId === "openai";
   const kimiReasoningModel = providerId === "moonshot" && normalizedId === "kimi-k3";
   const glmReasoningModel = providerId === "zhipu" && normalizedId.startsWith("glm-5.3");
+  const polzaReasoningModel = providerId === "polza";
   return {
     supportsTemperature: !["anthropic", "openai", "gemini", "moonshot"].includes(providerId),
     maxOutputTokensField: providerId === "openai"
@@ -386,7 +407,7 @@ export function getAIRequestProfile(
       ? "openai"
       : providerId === "deepseek"
       ? "deepseek"
-      : kimiReasoningModel || providerId === "grok"
+      : kimiReasoningModel || providerId === "grok" || polzaReasoningModel
         ? "reasoning"
         : glmReasoningModel
         ? "glm"
@@ -400,7 +421,7 @@ export function getAIRequestProfile(
     instructionRole: providerId === "openai" ? "developer" : "system",
     minimumReasoningEffort: openAIReasoningModel
       ? normalizedId === "gpt-6-luna" ? "none" : "low"
-      : kimiReasoningModel || glmReasoningModel || providerId === "grok"
+      : kimiReasoningModel || glmReasoningModel || providerId === "grok" || polzaReasoningModel
       ? "low"
       : undefined,
     translationThinkingType: providerId === "anthropic"

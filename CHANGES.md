@@ -51,3 +51,10 @@ sections in the DOM. In the summary tab it copies the full Markdown summary.
 `bilingualSubtitlesDefaultEnabled` now defaults to `false`: caption translation
 is not started (and no tokens are spent) until the user enables it in Subtitles
 settings or with the player button. An explicitly saved choice is preserved.
+
+## Polza.ai provider
+
+Added the `polza` provider (`https://polza.ai/api/v1`, OpenAI-compatible) with
+the model `deepseek/deepseek-v4.1-flash-1214` (1,050,000-token context).
+Host permission for `https://polza.ai/*` added; translations request low
+reasoning effort to keep subtitle translation fast.

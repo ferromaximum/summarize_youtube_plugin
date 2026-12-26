@@ -843,6 +843,9 @@
   "modelDescGrok4": {
     "message": "500K コンテキストを備えた多言語推論モデル"
   },
+  "modelDescPolzaDeepseekFlash1214": {
+    "message": "Polza.ai 経由の DeepSeek V4.1 Flash 1214：高速で経済的、日常の要約に最適"
+  },
   "onboardingLabel": {
     "message": "はじめての使い方"
   },

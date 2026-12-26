@@ -83,6 +83,30 @@ describe("model request contracts", () => {
       .toBe("qwen");
   });
 
+  it("registers Polza.ai with the DeepSeek V4.1 Flash 1214 model", () => {
+    const selection = resolveAISelection("polza", "deepseek/deepseek-v4.1-flash-1214");
+    expect(selection.provider).toMatchObject({
+      id: "polza",
+      name: "Polza.ai",
+      baseURL: "https://polza.ai/api/v1",
+      apiFormat: "openai-compat",
+      docsUrl: "https://polza.ai/dashboard/api-keys",
+    });
+    expect(selection.model).toMatchObject({
+      id: "deepseek/deepseek-v4.1-flash-1214",
+      name: "DeepSeek V4.1 Flash 1214",
+      provider: "polza",
+      contextWindow: 1_050_000,
+    });
+    expect(getAIRequestProfile("polza", selection.model.id)).toMatchObject({
+      supportsTemperature: true,
+      maxOutputTokensField: "max_tokens",
+      thinkingControl: "reasoning",
+      minimumReasoningEffort: "low",
+      instructionRole: "system",
+    });
+  });
+
   it("resolves a mismatched provider/model pair atomically", () => {
     const selection = resolveAISelection("anthropic", "gpt-5");
     expect(selection.provider.id).toBe("anthropic");

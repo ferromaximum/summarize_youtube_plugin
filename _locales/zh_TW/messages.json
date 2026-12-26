@@ -843,6 +843,9 @@
   "modelDescGrok4": {
     "message": "多語言推理模型，500K 上下文"
   },
+  "modelDescPolzaDeepseekFlash1214": {
+    "message": "透過 Polza.ai 提供的 DeepSeek V4.1 Flash 1214：快速經濟，適合日常總結"
+  },
   "onboardingLabel": {
     "message": "首次使用導覽"
   },
