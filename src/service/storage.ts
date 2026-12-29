@@ -50,6 +50,8 @@ export interface Settings {
   translationOnlyEnabled: boolean;
   /** 新视频是否默认启用播放器双语字幕。 */
   bilingualSubtitlesDefaultEnabled: boolean;
+  /** 打开视频时是否自动暂停 YouTube 的自动播放。 */
+  pauseOnOpenEnabled: boolean;
   /** 播放器双语字幕的同步样式设置。 */
   subtitleStyle: SubtitleStyleSettings;
   /** 当前启用的自定义 AI 提示词；null 表示不使用。 */
@@ -65,6 +67,7 @@ const DEFAULTS: Omit<Settings, "outputLanguage" | "uiLanguage"> = {
   learningModeEnabled: false,
   translationOnlyEnabled: false,
   bilingualSubtitlesDefaultEnabled: false,
+  pauseOnOpenEnabled: true,
   subtitleStyle: DEFAULT_SUBTITLE_STYLE,
   activeCustomPromptId: null,
   translationChunkPreset: DEFAULT_TRANSLATION_CHUNK_PRESET,

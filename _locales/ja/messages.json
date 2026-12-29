@@ -312,6 +312,12 @@
   "bilingualDefaultHint": {
     "message": "プレーヤーで動画ごとに一時変更できます"
   },
+  "pauseOnOpenLabel": {
+    "message": "動画を開いたときに一時停止"
+  },
+  "pauseOnOpenHint": {
+    "message": "YouTube で動画を開いたときの自動再生を止めます"
+  },
   "paramSizeLabel": {
     "message": "パラメータ規模"
   },

@@ -52,6 +52,13 @@ sections in the DOM. In the summary tab it copies the full Markdown summary.
 is not started (and no tokens are spent) until the user enables it in Subtitles
 settings or with the player button. An explicitly saved choice is preserved.
 
+## Pause video on open
+
+New General setting `pauseOnOpenEnabled` (on by default) pauses the main
+YouTube video when a video page is opened or navigated to via SPA. Play events
+are intercepted until the user clicks or presses a key, so manual playback
+still works. Can be turned off in the popup's General tab.
+
 ## Polza.ai provider
 
 Added the `polza` provider (`https://polza.ai/api/v1`, OpenAI-compatible) with

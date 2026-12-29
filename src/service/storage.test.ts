@@ -163,6 +163,14 @@ describe("settings and API key storage", () => {
     expect(syncStore.bilingualSubtitlesDefaultEnabled).toBe(true);
   });
 
+  it("pauses opened videos by default and persists the opt-out", async () => {
+    const { getSettings, setSettings } = await import("./storage");
+    expect((await getSettings()).pauseOnOpenEnabled).toBe(true);
+    await setSettings({ pauseOnOpenEnabled: false });
+    expect((await getSettings()).pauseOnOpenEnabled).toBe(false);
+    expect(syncStore.pauseOnOpenEnabled).toBe(false);
+  });
+
   it("provides classic subtitle styling without writing defaults for existing users", async () => {
     const { getSettings } = await import("./storage");
     expect((await getSettings()).subtitleStyle).toEqual({

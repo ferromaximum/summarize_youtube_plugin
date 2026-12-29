@@ -312,6 +312,12 @@
   "bilingualDefaultHint": {
     "message": "플레이어에서 동영상별로 임시 전환할 수 있습니다"
   },
+  "pauseOnOpenLabel": {
+    "message": "동영상 열 때 일시정지"
+  },
+  "pauseOnOpenHint": {
+    "message": "YouTube에서 동영상을 열 때 자동 재생을 중지합니다"
+  },
   "paramSizeLabel": {
     "message": "매개변수 규모"
   },

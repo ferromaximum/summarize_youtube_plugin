@@ -84,6 +84,7 @@ const preferredCaptionLanguageInput = document.getElementById("preferredCaptionL
 const captionLanguageOptions = document.getElementById("captionLanguageOptions") as HTMLDataListElement;
 const outputLanguageSelect = document.getElementById("outputLanguage") as HTMLSelectElement;
 const learningModeInput = document.getElementById("learningMode") as HTMLInputElement;
+const pauseOnOpenInput = document.getElementById("pauseOnOpen") as HTMLInputElement;
 const bilingualDefaultInput = document.getElementById("bilingualDefault") as HTMLInputElement;
 const translationOnlyInput = document.getElementById("translationOnly") as HTMLInputElement;
 const learningModeRow = document.getElementById("learningModeRow") as HTMLElement;
@@ -236,6 +237,7 @@ async function init(): Promise<void> {
   outputLanguageSelect.value = settings.outputLanguage;
   preferredCaptionLanguageInput.value = settings.preferredCaptionLanguage;
   learningModeInput.checked = settings.learningModeEnabled;
+  pauseOnOpenInput.checked = settings.pauseOnOpenEnabled;
   bilingualDefaultInput.checked = settings.bilingualSubtitlesDefaultEnabled;
   translationOnlyInput.checked = settings.translationOnlyEnabled;
   customPromptProfiles = await getCustomPromptProfiles();
@@ -312,6 +314,7 @@ async function saveAutomaticSettings(
     | "learningModeEnabled"
     | "translationOnlyEnabled"
     | "bilingualSubtitlesDefaultEnabled"
+    | "pauseOnOpenEnabled"
     | "activeCustomPromptId"
     | "translationChunkPreset"
   >>,
@@ -648,6 +651,10 @@ uiLanguageSelect.addEventListener("change", async () => {
 
 learningModeInput.addEventListener("change", () => {
   void saveAutomaticSettings({ learningModeEnabled: learningModeInput.checked });
+});
+
+pauseOnOpenInput.addEventListener("change", () => {
+  void saveAutomaticSettings({ pauseOnOpenEnabled: pauseOnOpenInput.checked });
 });
 
 bilingualDefaultInput.addEventListener("change", () => {

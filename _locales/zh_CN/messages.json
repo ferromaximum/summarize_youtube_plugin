@@ -312,6 +312,12 @@
   "bilingualDefaultHint": {
     "message": "仍可在播放器中临时开启或关闭"
   },
+  "pauseOnOpenLabel": {
+    "message": "打开视频时暂停"
+  },
+  "pauseOnOpenHint": {
+    "message": "打开 YouTube 视频时阻止自动播放"
+  },
   "paramSizeLabel": {
     "message": "参数等级"
   },

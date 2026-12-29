@@ -87,6 +87,7 @@ vi.mock("../service/storage", () => ({
     provider: "deepseek", model: "deepseek-flash", outputLanguage: "zh-CN",
     uiLanguage: "zh-CN", translationChunkPreset: "balanced",
     bilingualSubtitlesDefaultEnabled: false,
+    pauseOnOpenEnabled: false,
   })),
 }));
 vi.mock("../utils/i18n", async (importOriginal) => ({

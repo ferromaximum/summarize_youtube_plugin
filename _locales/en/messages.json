@@ -312,6 +312,12 @@
   "bilingualDefaultHint": {
     "message": "You can still toggle each video from the player"
   },
+  "pauseOnOpenLabel": {
+    "message": "Pause video when opened"
+  },
+  "pauseOnOpenHint": {
+    "message": "Stop YouTube from autoplaying a video when you open it"
+  },
   "paramSizeLabel": {
     "message": "Parameter class"
   },

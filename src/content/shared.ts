@@ -46,6 +46,7 @@ import { CaptionSession } from "./caption-session";
 import { TranscriptReader } from "./transcript-reader";
 import { BilingualController } from "./bilingual-controller";
 import { ChatController } from "./chat-controller";
+import { PauseOnOpenController } from "./pause-on-open";
 
 export type { ContentScriptConfig, Extractor } from "./content-types";
 export { findYouTubeTarget, watchNavigation } from "./page";
@@ -57,6 +58,10 @@ export async function initContentScript(
   if (document.getElementById("vas-root")) return;
 
   const initialSettings = await getSettings();
+  const pauseOnOpen = new PauseOnOpenController();
+  pauseOnOpen.setEnabled(initialSettings.pauseOnOpenEnabled);
+  let pauseOnOpenVideoId = extractor.isOnVideoPage() ? extractor.getVideoId() : null;
+  if (pauseOnOpenVideoId) pauseOnOpen.arm();
   const initialCustomPrompt = await getCustomPromptProfile(initialSettings.activeCustomPromptId);
   const initialSelection = resolveAISelection(initialSettings.provider, initialSettings.model);
   let aiSetupStatus = await requestAISetupStatus({
@@ -338,6 +343,9 @@ export async function initContentScript(
     const nextBilingualDefault = changes.bilingualSubtitlesDefaultEnabled?.newValue;
     if (typeof nextBilingualDefault === "boolean") bilingual.setDefaultEnabled(nextBilingualDefault);
 
+    const nextPauseOnOpen = changes.pauseOnOpenEnabled?.newValue;
+    if (typeof nextPauseOnOpen === "boolean") pauseOnOpen.setEnabled(nextPauseOnOpen);
+
     if (changes.subtitleStyle) {
       bilingual.setStyle(normalizeSubtitleStyle(changes.subtitleStyle.newValue));
     }
@@ -462,6 +470,11 @@ export async function initContentScript(
     playerOnboarding.destroy();
     clearTranscriptState();
     if (extractor.isOnVideoPage()) {
+      const nextVideoId = extractor.getVideoId();
+      if (nextVideoId && nextVideoId !== pauseOnOpenVideoId) {
+        pauseOnOpenVideoId = nextVideoId;
+        pauseOnOpen.arm();
+      }
       bilingual.restoreForCurrentVideo();
       // Entered a video page (or navigated to a new video)
       if (!document.getElementById("vas-root")) {
@@ -493,6 +506,8 @@ export async function initContentScript(
       }
     } else {
       // Left the video page
+      pauseOnOpenVideoId = null;
+      pauseOnOpen.disarm();
       destroyPanel();
     }
   });
