@@ -55,9 +55,11 @@ settings or with the player button. An explicitly saved choice is preserved.
 ## Pause video on open
 
 New General setting `pauseOnOpenEnabled` (on by default) pauses the main
-YouTube video when a video page is opened or navigated to via SPA. Play events
-are intercepted until the user clicks or presses a key, so manual playback
-still works. Can be turned off in the popup's General tab.
+YouTube video when a video page is opened or navigated to via SPA. A starting
+video is paused after its first presented frame so YouTube finishes player
+initialization (otherwise caption loading fails with "player not ready").
+Play events are intercepted until the user clicks or presses a key, so manual
+playback still works. Can be turned off in the popup's General tab.
 
 ## Polza.ai provider
 

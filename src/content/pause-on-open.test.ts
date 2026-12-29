@@ -4,13 +4,29 @@ import { PauseOnOpenController } from "./pause-on-open";
 class FakeVideo {
   tagName = "VIDEO";
   paused = false;
+  currentTime = 0;
   pauseCalls = 0;
+  private frameCallbacks = new Map<number, () => void>();
+  private nextHandle = 1;
   matches(selector: string): boolean {
     return selector === "#movie_player video";
   }
   pause(): void {
     this.paused = true;
     this.pauseCalls += 1;
+  }
+  requestVideoFrameCallback(callback: () => void): number {
+    const handle = this.nextHandle++;
+    this.frameCallbacks.set(handle, callback);
+    return handle;
+  }
+  cancelVideoFrameCallback(handle: number): void {
+    this.frameCallbacks.delete(handle);
+  }
+  presentFrame(): void {
+    const callbacks = [...this.frameCallbacks.values()];
+    this.frameCallbacks.clear();
+    for (const callback of callbacks) callback();
   }
 }
 
@@ -58,33 +74,74 @@ describe("PauseOnOpenController", () => {
     controller.arm();
     expect(video.pauseCalls).toBe(0);
     doc.dispatch("play", video);
+    video.presentFrame();
     expect(video.pauseCalls).toBe(0);
   });
 
-  it("pauses a video that is already playing and blocks later autoplay starts", () => {
+  it("pauses an already-playing video immediately", () => {
     const video = new FakeVideo();
-    const { controller, doc } = createController(video);
+    video.currentTime = 5;
+    const { controller } = createController(video);
     controller.setEnabled(true);
     controller.arm();
     expect(video.paused).toBe(true);
     expect(video.pauseCalls).toBe(1);
+  });
+
+  it("waits for the first frame before pausing a newly starting video", () => {
+    const video = new FakeVideo();
+    const { controller, doc } = createController(video);
+    controller.setEnabled(true);
+    controller.arm();
+    doc.dispatch("play", video);
+    expect(video.paused).toBe(false);
+    expect(video.pauseCalls).toBe(0);
+
+    video.presentFrame();
+    expect(video.paused).toBe(true);
+    expect(video.pauseCalls).toBe(1);
+  });
+
+  it("still waits for a frame when playback starts at a non-zero timestamp", () => {
+    const video = new FakeVideo();
+    video.paused = true;
+    const { controller, doc } = createController(video);
+    controller.setEnabled(true);
+    controller.arm();
+    video.paused = false;
+    video.currentTime = 42;
+    doc.dispatch("play", video);
+    expect(video.paused).toBe(false);
+    video.presentFrame();
+    expect(video.paused).toBe(true);
+  });
+
+  it("blocks later autoplay attempts after pausing", () => {
+    const video = new FakeVideo();
+    const { controller, doc } = createController(video);
+    controller.setEnabled(true);
+    controller.arm();
+    doc.dispatch("play", video);
+    video.presentFrame();
+    expect(video.pauseCalls).toBe(1);
 
     video.paused = false;
     doc.dispatch("play", video);
+    video.presentFrame();
     expect(video.paused).toBe(true);
     expect(video.pauseCalls).toBe(2);
   });
 
-  it("allows playback after a user click", () => {
+  it("allows playback after a user click and cancels a pending pause", () => {
     const video = new FakeVideo();
     const { controller, doc } = createController(video);
     controller.setEnabled(true);
     controller.arm();
-    doc.dispatch("pointerdown", {});
-    video.paused = false;
     doc.dispatch("play", video);
+    doc.dispatch("pointerdown", {});
+    video.presentFrame();
     expect(video.paused).toBe(false);
-    expect(video.pauseCalls).toBe(1);
+    expect(video.pauseCalls).toBe(0);
   });
 
   it("allows playback after a user key press", () => {
@@ -95,6 +152,7 @@ describe("PauseOnOpenController", () => {
     doc.dispatch("keydown", {});
     video.paused = false;
     doc.dispatch("play", video);
+    video.presentFrame();
     expect(video.paused).toBe(false);
   });
 
@@ -113,6 +171,19 @@ describe("PauseOnOpenController", () => {
     expect(preview.pause).not.toHaveBeenCalled();
   });
 
+  it("falls back to a timer when requestVideoFrameCallback is unavailable", () => {
+    vi.useFakeTimers();
+    const video = new FakeVideo();
+    Object.defineProperty(video, "requestVideoFrameCallback", { value: undefined });
+    const { controller, doc } = createController(video);
+    controller.setEnabled(true);
+    controller.arm();
+    doc.dispatch("play", video);
+    expect(video.paused).toBe(false);
+    vi.advanceTimersByTime(100);
+    expect(video.paused).toBe(true);
+  });
+
   it("stops intercepting after the timeout window", () => {
     vi.useFakeTimers();
     const video = new FakeVideo();
@@ -122,6 +193,7 @@ describe("PauseOnOpenController", () => {
     vi.advanceTimersByTime(30000);
     video.paused = false;
     doc.dispatch("play", video);
+    video.presentFrame();
     expect(video.paused).toBe(false);
   });
 
@@ -134,6 +206,7 @@ describe("PauseOnOpenController", () => {
     controller.disarm();
     video.paused = false;
     doc.dispatch("play", video);
+    video.presentFrame();
     expect(video.paused).toBe(false);
 
     controller.setEnabled(true);
@@ -141,6 +214,7 @@ describe("PauseOnOpenController", () => {
     controller.setEnabled(false);
     video.paused = false;
     doc.dispatch("play", video);
+    video.presentFrame();
     expect(video.paused).toBe(false);
   });
 });

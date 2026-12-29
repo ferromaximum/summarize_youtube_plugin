@@ -5,10 +5,16 @@
  * so pausing once is not enough: play events keep being intercepted until the
  * user interacts (click or key press) or the window elapses. After that the
  * user's own playback request is left alone.
+ *
+ * A freshly starting video is paused on its first presented frame rather than
+ * synchronously inside the `play` event. Pausing before YouTube's player has
+ * finished starting it leaves the player without a usable player response /
+ * caption tracks, which makes caption loading fail with "player not ready".
  */
 
 const PLAYER_VIDEO_SELECTOR = "#movie_player video";
 const AUTO_PAUSE_WINDOW_MS = 30000;
+const FALLBACK_PAUSE_DELAY_MS = 100;
 
 interface PauseOnOpenOptions {
   doc?: Document;
@@ -47,31 +53,76 @@ export class PauseOnOpenController {
 
     const doc = this.doc;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let cancelPendingPause: (() => void) | null = null;
+
+    const cancelScheduledPause = () => {
+      cancelPendingPause?.();
+      cancelPendingPause = null;
+    };
+
+    const pauseVideo = (video: HTMLVideoElement) => {
+      if (!video.paused) video.pause();
+    };
+
+    // Let the first frame render so YouTube finishes initializing the player
+    // (including its player response and caption tracks) before we pause.
+    const schedulePauseAfterFirstFrame = (video: HTMLVideoElement) => {
+      if (cancelPendingPause) return;
+      if (typeof video.requestVideoFrameCallback === "function") {
+        let handle: number | null = null;
+        const cancel = () => {
+          if (handle !== null) {
+            video.cancelVideoFrameCallback?.(handle);
+            handle = null;
+          }
+        };
+        handle = video.requestVideoFrameCallback(() => {
+          handle = null;
+          if (cancelPendingPause === cancel) cancelPendingPause = null;
+          pauseVideo(video);
+        });
+        cancelPendingPause = cancel;
+        return;
+      }
+      const timeout = setTimeout(() => {
+        cancelPendingPause = null;
+        pauseVideo(video);
+      }, FALLBACK_PAUSE_DELAY_MS);
+      cancelPendingPause = () => clearTimeout(timeout);
+    };
 
     const cleanup = () => {
       doc.removeEventListener("play", onPlay, true);
       doc.removeEventListener("playing", onPlay, true);
       doc.removeEventListener("pointerdown", onUserGesture, true);
       doc.removeEventListener("keydown", onUserGesture, true);
+      cancelScheduledPause();
       if (timer !== null) clearTimeout(timer);
       timer = null;
       if (this.cleanup === cleanup) this.cleanup = null;
     };
 
-    const pauseMainVideo = () => {
-      const video = doc.querySelector<HTMLVideoElement>(PLAYER_VIDEO_SELECTOR);
-      if (video && !video.paused) video.pause();
-    };
-
     const onPlay = (event: Event) => {
       const target = event.target;
       if (!isMainPlayerVideo(target)) return;
-      if (!target.paused) target.pause();
+      const video = target;
+      if (video.paused) return;
+      // Play events can fire before the first frame is presented (including
+      // resumed/timestamped starts), so always wait for the frame here.
+      schedulePauseAfterFirstFrame(video);
     };
 
     const onUserGesture = () => cleanup();
 
-    pauseMainVideo();
+    const existing = doc.querySelector<HTMLVideoElement>(PLAYER_VIDEO_SELECTOR);
+    if (existing && !existing.paused) {
+      if (existing.currentTime > 0) {
+        // Already playing before this controller was armed: player is ready.
+        pauseVideo(existing);
+      } else {
+        schedulePauseAfterFirstFrame(existing);
+      }
+    }
     doc.addEventListener("play", onPlay, true);
     doc.addEventListener("playing", onPlay, true);
     doc.addEventListener("pointerdown", onUserGesture, true);
